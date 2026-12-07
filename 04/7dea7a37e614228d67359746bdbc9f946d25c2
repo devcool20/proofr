@@ -1,0 +1,33 @@
+web/src/App.tsx
+  s_8980d16ce888a3::t_54eaeecf0e94c0 22,38,46,213,217-224,236,288-289,293-295,383,387,573
+  s_8980d16ce888a3::t_1cfe6ccfb247b2 214-216,298-302,337-340
+web/src/pages/ReviewBoard.tsx
+  s_8980d16ce888a3::t_54eaeecf0e94c0 27,78-79,153
+web/src/styles.css
+  s_8980d16ce888a3::t_7d5088f0bc6c73 23-24,443-470,559-561,568-573,595,1216-1218,1220-1227,2109,3201,3207-3211,3377,3380,3726-3731,3746-3747,3777-3782,3786,4055-4057,4070,5120
+  s_8980d16ce888a3::t_70f6d314479a77 799,3279,3589-3592,4383,4386-4388
+web/src/pages/Background.tsx
+  s_8980d16ce888a3::t_54eaeecf0e94c0 24,441-442
+web/src/ui.tsx
+  s_8980d16ce888a3::t_54eaeecf0e94c0 84,86-110,112
+  s_8980d16ce888a3::t_4324c1d835f075 85,111
+web/tests/workflow.spec.ts
+  s_8980d16ce888a3::t_564d8de6bea50c 688-691,696-697,701-702,707-713,727-741,745-746,751-752,758-760,771-772,784-786
+  s_8980d16ce888a3::t_0c50c1879837ca 685-687,692-695,698-700,703-706,714-726,742-744,747-750,753-757,761-770,773-783
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "047dea7a37e614228d67359746bdbc9f946d25c2",
+  "prompts": {},
+  "sessions": {
+    "s_8980d16ce888a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e61-bd70-7843-a005-ed4aae221bb4",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "devcool20 <sharmadivyanshu265@gmail.com>"
+    }
+  }
+}
