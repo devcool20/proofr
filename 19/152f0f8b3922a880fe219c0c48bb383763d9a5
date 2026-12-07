@@ -1,0 +1,19 @@
+web/vercel.json
+  s_ad33096358a619::t_62c8063fe4f119 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "19152f0f8b3922a880fe219c0c48bb383763d9a5",
+  "prompts": {},
+  "sessions": {
+    "s_ad33096358a619": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f87-cb99-7e20-8e6a-b67135b3724c",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "devcool20 <sharmadivyanshu265@gmail.com>"
+    }
+  }
+}
