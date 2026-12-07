@@ -21,6 +21,7 @@ import {
   ErrorNotice,
   IconButton,
   Logo,
+  PageLines,
   Modal,
   Notice,
   Source,
@@ -437,7 +438,8 @@ export function Onboarding() {
   };
   return (
     <div className="onboarding">
-      <header className="onboarding-nav chrome">
+      <PageLines />
+      <header className="onboarding-nav capsule-bar chrome">
         <Link to="/" className="brand-link">
           <Logo />
         </Link>

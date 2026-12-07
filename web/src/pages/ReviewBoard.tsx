@@ -24,6 +24,7 @@ import {
   IconButton,
   Loading,
   Logo,
+  PageLines,
   Modal,
   Notice,
   ScoreBreakdown,
@@ -74,7 +75,8 @@ export function ReviewBoard() {
   };
   return (
     <div className="review-board">
-      <header className="review-board-header">
+      <PageLines />
+      <header className="review-board-header capsule-bar chrome">
         <Link to="/" className="brand-link">
           <Logo />
         </Link>
@@ -148,7 +150,7 @@ export function ReviewBoard() {
             </span>
           </aside>
           <div className="review-frame-main">
-            <div className="review-frame-toolbar chrome">
+            <div className="review-frame-toolbar capsule-bar chrome">
               <span>
                 {screen === "discover"
                   ? "Discover"

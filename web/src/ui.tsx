@@ -81,6 +81,35 @@ export function Logo() {
     </span>
   );
 }
+export function PageLines() {
+  return (
+    <svg
+      className="page-lines"
+      viewBox="0 0 1440 1400"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        vectorEffect="non-scaling-stroke"
+        d="M-120 230H300C328 230 350 208 350 180V105C350 82 368 64 391 64H1039C1062 64 1080 82 1080 105V365C1080 388 1062 406 1039 406H830"
+      />
+      <path
+        vectorEffect="non-scaling-stroke"
+        d="M350 124L715 345L1080 124M602 248H940M602 280H892"
+      />
+      <path
+        vectorEffect="non-scaling-stroke"
+        d="M1550 620H1206C1180 620 1158 642 1158 668V870C1158 896 1136 918 1110 918H382C356 918 334 940 334 966V1156C334 1182 312 1204 286 1204H-80"
+      />
+      <path
+        vectorEffect="non-scaling-stroke"
+        d="M520 725H1070C1093 725 1112 744 1112 767V1098C1112 1121 1093 1140 1070 1140H520C497 1140 478 1121 478 1098V767C478 744 497 725 520 725ZM478 787L795 980L1112 787M660 1032H930"
+      />
+    </svg>
+  );
+}
 export function Avatar({
   name,
   small = false,

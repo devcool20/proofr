@@ -20,6 +20,8 @@
   --z-overlay: 30;
   --z-dialog: 40;
   --z-toast: 50;
+  --app-header-space: 80px;
+  --mobile-nav-space: 88px;
   color-scheme: light;
 }
 * {
@@ -438,6 +440,34 @@ button:focus:not(:focus-visible) {
   }
 }
 /* Shared application structure */
+.capsule-bar {
+  border: 1px solid rgba(227, 227, 232, 0.9);
+  border-radius: 9999px;
+  background: var(--frost);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 2px 5px rgba(29, 29, 31, 0.025),
+    0 12px 32px rgba(29, 29, 31, 0.055);
+}
+.workspace,
+.landing,
+.onboarding,
+.review-board {
+  position: relative;
+  isolation: isolate;
+}
+.page-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: -1;
+}
 .app-shell {
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
@@ -526,14 +556,20 @@ button:focus:not(:focus-visible) {
 .topbar {
   height: 64px;
   position: sticky;
-  top: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0 30px;
+  top: 16px;
+  margin: 16px 24px 0;
+  padding: 0 17px 0 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   z-index: var(--z-toolbar);
+}
+.collapse-nav {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--control);
 }
 .toolbar-leading,
 .topbar-actions {
@@ -556,7 +592,7 @@ button:focus:not(:focus-visible) {
   border-radius: 5px;
 }
 .main-content {
-  min-height: calc(100dvh - 64px);
+  min-height: calc(100dvh - var(--app-header-space));
   min-width: 0;
 }
 .page {
@@ -650,11 +686,6 @@ button:focus:not(:focus-visible) {
   margin: 0 auto;
   position: sticky;
   top: 16px;
-  border: 1px solid rgba(227, 227, 232, 0.9);
-  border-radius: 9999px;
-  box-shadow:
-    0 2px 5px rgba(29, 29, 31, 0.025),
-    0 12px 32px rgba(29, 29, 31, 0.055);
   z-index: var(--z-toolbar);
   animation: nav-dock-in 550ms var(--ease) both;
 }
@@ -722,18 +753,6 @@ button:focus:not(:focus-visible) {
   padding-top: 46px;
   padding-bottom: 42px;
 }
-.correspondence {
-  position: absolute;
-  width: 90%;
-  max-width: 1100px;
-  left: 5%;
-  top: 0;
-  stroke: var(--ink);
-  stroke-width: 1;
-  opacity: 0.045;
-  pointer-events: none;
-  z-index: -0;
-}
 .hero-copy {
   position: relative;
   display: grid;
@@ -777,7 +796,7 @@ button:focus:not(:focus-visible) {
 }
 .preview-toolbar {
   height: 46px;
-  border-bottom: 1px solid var(--line);
+  margin: 10px;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -1194,10 +1213,18 @@ button:focus:not(:focus-visible) {
   color: var(--muted);
 }
 /* Onboarding and profile */
+.onboarding {
+  padding-top: 20px;
+}
 .onboarding-nav {
-  height: 72px;
-  border-bottom: 1px solid var(--line);
-  padding: 0 max(28px, calc((100vw - 1120px) / 2));
+  height: 70px;
+  width: calc(100% - 48px);
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 22px;
+  position: sticky;
+  top: 16px;
+  z-index: var(--z-toolbar);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2079,7 +2106,7 @@ button:focus:not(:focus-visible) {
 }
 /* Mail workspace */
 .drafts-page {
-  height: calc(100dvh - 64px);
+  height: calc(100dvh - var(--app-header-space));
   display: flex;
   flex-direction: column;
   padding-bottom: 24px;
@@ -3171,14 +3198,17 @@ button:focus:not(:focus-visible) {
 .review-board {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 32px 48px;
+  padding: 20px 32px 48px;
 }
 .review-board-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 88px;
-  border-bottom: 1px solid var(--line);
+  height: 70px;
+  padding: 0 12px 0 22px;
+  position: sticky;
+  top: 16px;
+  z-index: var(--z-toolbar);
 }
 .review-board-intro {
   margin: 32px 0 24px;
@@ -3246,7 +3276,7 @@ button:focus:not(:focus-visible) {
 }
 .review-frame-toolbar {
   height: 55px;
-  border-bottom: 1px solid var(--line);
+  margin: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -3344,10 +3374,10 @@ button:focus:not(:focus-visible) {
   }
 }
 @media (max-width: 1300px) and (min-width: 1051px) {
-  .app-shell {
+  .app-shell:not(.compact-nav) {
     grid-template-columns: 190px minmax(0, 1fr);
   }
-  .sidebar {
+  .app-shell:not(.compact-nav) .sidebar {
     width: 190px;
     padding-left: 12px;
     padding-right: 12px;
@@ -3405,37 +3435,6 @@ button:focus:not(:focus-visible) {
   }
 }
 @media (max-width: 1050px) {
-  .app-shell {
-    grid-template-columns: 76px minmax(0, 1fr);
-  }
-  .sidebar {
-    width: 76px;
-    padding: 26px 12px 16px;
-  }
-  .sidebar > .brand-link {
-    padding: 0 8px;
-  }
-  .sidebar .brand-wordmark,
-  .nav-item > span,
-  .session-card > div,
-  .sidebar-note {
-    display: none;
-  }
-  .nav-item {
-    justify-content: center;
-    padding: 12px;
-  }
-  .session-card {
-    justify-content: center;
-    padding-left: 0;
-    padding-right: 0;
-  }
-  .collapse-nav {
-    display: none;
-  }
-  .topbar {
-    padding: 0 25px;
-  }
   .page {
     padding: 27px 25px;
   }
@@ -3587,6 +3586,10 @@ button:focus:not(:focus-visible) {
   }
 }
 @media (max-width: 760px) {
+  :root {
+    --app-header-space: 68px;
+    --mobile-nav-space: calc(76px + max(12px, env(safe-area-inset-bottom)));
+  }
   .landing-nav nav {
     gap: 18px;
   }
@@ -3720,7 +3723,12 @@ button:focus:not(:focus-visible) {
   }
   .topbar {
     height: 56px;
-    padding: 0 20px;
+    margin: 12px 14px 0;
+    top: 12px;
+    padding: 0 13px 0 18px;
+  }
+  .collapse-nav {
+    display: none;
   }
   .toolbar-page {
     font-size: 12px;
@@ -3735,8 +3743,8 @@ button:focus:not(:focus-visible) {
     font-size: 12px;
   }
   .main-content {
-    min-height: calc(100dvh - 56px);
-    padding-bottom: 73px;
+    min-height: calc(100dvh - var(--app-header-space));
+    padding-bottom: var(--mobile-nav-space);
   }
   .page {
     padding: 25px 20px 30px;
@@ -3766,15 +3774,16 @@ button:focus:not(:focus-visible) {
   }
   .mobile-nav {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    min-height: 66px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    max-width: 560px;
+    margin: 0 auto;
+    min-height: 64px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
-    padding: 7px 8px max(8px, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
+    padding: 6px 10px;
     z-index: var(--z-toolbar);
   }
   .mobile-nav > a {
@@ -4043,7 +4052,9 @@ button:focus:not(:focus-visible) {
   }
   .drafts-page {
     height: auto;
-    min-height: calc(100dvh - 129px);
+    min-height: calc(
+      100dvh - var(--app-header-space) - var(--mobile-nav-space)
+    );
   }
   .drafts-layout {
     display: block;
@@ -4056,7 +4067,7 @@ button:focus:not(:focus-visible) {
     display: none;
   }
   .drafts-page.has-draft {
-    height: calc(100dvh - 122px);
+    height: calc(100dvh - var(--app-header-space) - var(--mobile-nav-space));
     min-height: 0;
     padding: 0;
   }
@@ -4369,11 +4380,12 @@ button:focus:not(:focus-visible) {
     padding: 15px 21px 22px;
   }
   .review-board {
-    padding: 0 16px 30px;
+    padding: 16px 16px 30px;
   }
   .review-board-header {
-    height: 76px;
-    gap: 15px;
+    height: 64px;
+    gap: 10px;
+    padding-left: 16px;
   }
   .review-board-header > .button {
     font-size: 12px;
@@ -4540,11 +4552,6 @@ button:focus:not(:focus-visible) {
   .hero-aside > .meta {
     font-size: 12px;
     line-height: 17px;
-  }
-  .correspondence {
-    width: 100%;
-    left: 0;
-    top: 10px;
   }
   .preview-toolbar {
     padding: 0 11px;
@@ -5110,7 +5117,7 @@ html[data-reduce-transparency="true"] .dialog-header {
 @media (min-width: 761px) {
   .discover-page,
   .outreach-page {
-    height: calc(100dvh - 64px);
+    height: calc(100dvh - var(--app-header-space));
     display: flex;
     flex-direction: column;
     padding-bottom: 22px;

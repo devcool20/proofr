@@ -682,6 +682,108 @@ test("outreach person details expand, preserve notes across layouts and keep sav
   await picture(page, "27-outreach-details-mobile");
 });
 
+test("capsule navigation and panel controls stay consistent across screens and viewport sizes", async ({
+  page,
+}) => {
+  await demo(page);
+  const toolbar = page.locator(".topbar");
+  await expect(toolbar).toHaveCSS("border-radius", "9999px");
+  await expect(toolbar).toHaveCSS("backdrop-filter", "blur(20px)");
+  const collapse = page.getByRole("button", {
+    name: "Collapse navigation",
+    exact: true,
+  });
+  await expect(collapse).toHaveAttribute("aria-expanded", "true");
+  await expect(collapse.locator("svg")).toHaveClass(/lucide-panel-left-close/);
+  expect(
+    (await collapse.boundingBox())!.x - (await toolbar.boundingBox())!.x,
+  ).toBeLessThan(18);
+  await picture(page, "28-unified-discover-navigation");
+  await collapse.click();
+  const expand = page.getByRole("button", {
+    name: "Expand navigation",
+    exact: true,
+  });
+  await expect(expand.locator("svg")).toHaveClass(/lucide-panel-left-open/);
+  await expect(expand).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".sidebar")).toHaveCSS("width", "76px");
+  for (const screen of ["Drafts", "Outreach", "My background", "Settings"]) {
+    await page.getByRole("link", { name: screen, exact: true }).click();
+    await expect(toolbar).toHaveCSS("border-radius", "9999px");
+    await expect(expand).toBeVisible();
+    await expect(page.locator(".workspace > .page-lines")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    await expect(page.locator(".page-lines")).toHaveCSS(
+      "pointer-events",
+      "none",
+    );
+    expect(
+      (await page.locator("#main-content").boundingBox())!.y,
+    ).toBeGreaterThanOrEqual(
+      (await toolbar.boundingBox())!.y + (await toolbar.boundingBox())!.height,
+    );
+  }
+  await expand.click();
+  await page.reload();
+  await expect(collapse).toBeVisible();
+  await expect(page.locator(".sidebar")).toHaveCSS("width", "224px");
+  await page.setViewportSize({ width: 1200, height: 850 });
+  await expect(page.locator(".sidebar")).toHaveCSS("width", "190px");
+  await collapse.click();
+  await expect(page.locator(".sidebar")).toHaveCSS("width", "76px");
+  await expand.click();
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(collapse).toBeVisible();
+  await expect(page.locator(".sidebar")).toHaveCSS("width", "224px");
+  await collapse.click();
+  await expect(page.locator(".sidebar")).toHaveCSS("width", "76px");
+  await page
+    .getByRole("switch", { name: "Reduce transparency", exact: true })
+    .click();
+  await expect(toolbar).toHaveCSS("backdrop-filter", "none");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const dock = page.getByRole("navigation", {
+    name: "Mobile navigation",
+    exact: true,
+  });
+  await expect(dock).toHaveCSS("border-radius", "9999px");
+  await expect(dock).toHaveCSS("backdrop-filter", "none");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await picture(page, "29-unified-settings-mobile");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/onboarding/background");
+  await expect(
+    page.getByRole("heading", {
+      name: "Start with what you know.",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.locator(".onboarding-nav")).toHaveCSS(
+    "border-radius",
+    "9999px",
+  );
+  await picture(page, "30-unified-onboarding-navigation");
+  await page.goto("/review");
+  await expect(
+    page.getByRole("heading", { name: "Interface review", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".review-board-header")).toHaveCSS(
+    "border-radius",
+    "9999px",
+  );
+  await expect(page.locator(".review-frame-toolbar")).toHaveCSS(
+    "border-radius",
+    "9999px",
+  );
+  await picture(page, "31-unified-review-navigation");
+});
+
 test("accessibility checks on landing, discovery and settings", async ({
   page,
 }) => {

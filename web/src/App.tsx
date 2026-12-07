@@ -18,8 +18,8 @@ import {
   FileText,
   Inbox,
   Layers,
-  Menu as MenuIcon,
   PanelLeftClose,
+  PanelLeftOpen,
   Settings as SettingsIcon,
   ShieldCheck,
   User,
@@ -35,6 +35,7 @@ import {
   IconButton,
   Loading,
   Logo,
+  PageLines,
   Menu,
   Score,
   Source,
@@ -42,7 +43,7 @@ import {
   useTitle,
 } from "./ui";
 import { Onboarding, Background } from "./pages/Background";
-import { Discover } from "./pages/Discover";
+import { Discover, useSmallScreen } from "./pages/Discover";
 import { Drafts } from "./pages/Drafts";
 import { OutreachPage } from "./pages/Outreach";
 import { Settings } from "./pages/Settings";
@@ -209,7 +210,18 @@ export function Shell({ children }: { children: ReactNode }) {
   const { profile, policy } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
-  const [compact, setCompact] = useState(false);
+  const narrow = useSmallScreen();
+  const [navigationPreference, setNavigationPreference] = useState<
+    boolean | null
+  >(() => {
+    const stored = localStorage.getItem("proofr.navigationCompact");
+    return stored === null ? null : stored === "true";
+  });
+  const compact = navigationPreference ?? narrow;
+  const toggleNavigation = () => {
+    setNavigationPreference(!compact);
+    localStorage.setItem("proofr.navigationCompact", String(!compact));
+  };
   const current =
     nav.find((item) => location.pathname.startsWith(item.to))?.label ||
     (location.pathname === "/settings" ? "Settings" : "Workspace");
@@ -221,7 +233,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <aside className="sidebar chrome">
+      <aside id="proofr-sidebar" className="sidebar chrome">
         <Link className="brand-link" to="/" aria-label="Proofr home">
           <Logo />
         </Link>
@@ -273,14 +285,21 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </aside>
       <div className="workspace">
-        <header className="topbar chrome">
+        <PageLines />
+        <header className="topbar capsule-bar chrome">
           <div className="toolbar-leading">
             <IconButton
               label={compact ? "Expand navigation" : "Collapse navigation"}
-              onClick={() => setCompact(!compact)}
+              onClick={toggleNavigation}
+              aria-expanded={!compact}
+              aria-controls="proofr-sidebar"
               className="collapse-nav"
             >
-              {compact ? <MenuIcon size={18} /> : <PanelLeftClose size={18} />}
+              {compact ? (
+                <PanelLeftOpen size={18} />
+              ) : (
+                <PanelLeftClose size={18} />
+              )}
             </IconButton>
             <span className="toolbar-page">{current}</span>
           </div>
@@ -315,7 +334,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <main id="main-content" className="main-content">
           {children}
         </main>
-        <nav className="mobile-nav chrome" aria-label="Mobile navigation">
+        <nav
+          className="mobile-nav capsule-bar chrome"
+          aria-label="Mobile navigation"
+        >
           {nav.map((item) => (
             <NavLink
               key={item.to}
@@ -358,10 +380,11 @@ export function Landing() {
   };
   return (
     <div className="landing">
+      <PageLines />
       <a href="#landing-main" className="skip-link">
         Skip to content
       </a>
-      <header className="landing-nav chrome">
+      <header className="landing-nav capsule-bar chrome">
         <div className="landing-nav-inner">
           <Link to="/" className="brand-link">
             <Logo />
@@ -381,16 +404,6 @@ export function Landing() {
       </header>
       <main id="landing-main">
         <section className="hero" aria-labelledby="hero-title">
-          <svg
-            className="correspondence"
-            viewBox="0 0 1120 520"
-            fill="none"
-            aria-hidden="true"
-          >
-            <rect x="150" y="32" width="520" height="360" rx="16" />
-            <rect x="460" y="92" width="520" height="360" rx="16" />
-            <path d="M150 80L410 245L670 80M510 168H780M510 208H910M510 248H860" />
-          </svg>
           <div className="hero-copy">
             <h1 id="hero-title">
               Find a reason
@@ -557,7 +570,7 @@ export function ProductPreview({
 }) {
   return (
     <figure className="product-preview">
-      <div className="preview-toolbar chrome">
+      <div className="preview-toolbar capsule-bar chrome">
         <div className="preview-window-controls" aria-hidden="true">
           <span />
           <span />
