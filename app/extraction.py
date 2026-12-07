@@ -99,49 +99,150 @@ def document_text(data: bytes, filename: str) -> tuple[str, list[str]]:
     return text, warnings
 
 
+HEADINGS = {
+    "education": "education",
+    "academic background": "education",
+    "experience": "employment",
+    "work experience": "employment",
+    "professional experience": "employment",
+    "employment": "employment",
+    "projects": "project",
+    "personal projects": "project",
+    "selected projects": "project",
+    "interests": "interest",
+    "hobbies": "interest",
+    "skills": "skill",
+    "technical skills": "skill",
+    "technologies": "skill",
+    "contact": None,
+    "links": None,
+    "certifications": None,
+    "achievements": None,
+}
+ACTION = re.compile(
+    r"^(?:I\s+)?(?:built|developed|created|designed|implemented|contributed|improved|shipped|maintained|led|worked|used|automated|integrated|optimized|reduced|increased|deployed)\b",
+    re.I,
+)
+BULLET = re.compile(r"^[•●▪\uf0b7*\-]\s*")
+DATE_LINE = re.compile(
+    r"^(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+)?(?:19|20)\d{2}(?:\s*[-–—/]\s*(?:(?:[A-Za-z]+\s+)?(?:19|20)\d{2}|present|current))?$",
+    re.I,
+)
+
+
+def bounded_statements(value):
+    # Split only on whitespace. Every output remains a contiguous source span.
+    words = value.split()
+    chunk = []
+    for word in words:
+        if chunk and len(" ".join(chunk + [word])) > 500:
+            yield " ".join(chunk)
+            chunk = []
+        if len(word) <= 500:
+            chunk.append(word)
+    if chunk:
+        yield " ".join(chunk)
+
+
 def fallback_facts(text: str) -> list[Fact]:
-    facts = []
+    facts, skills, pending = [], [], []
     section = None
-    headings = {
-        "education": "education",
-        "experience": "employment",
-        "work experience": "employment",
-        "employment": "employment",
-        "projects": "project",
-        "interests": "interest",
-        "hobbies": "interest",
-        "skills": "skill",
-        "technical skills": "skill",
-    }
-    for index, raw in enumerate(text.splitlines()):
+    first_content = True
+
+    def flush():
+        if pending and section:
+            value = " ".join(pending)
+            for part in bounded_statements(value):
+                facts.append(Fact(category=section, value=part, evidence=part))
+        pending.clear()
+
+    for raw in text.splitlines():
         line = raw.strip()
         if not line:
+            flush()
             continue
-        key = line.lower().rstrip(":")
-        if key in headings:
-            section = headings[key]
+        key = line.casefold().rstrip(":").strip()
+        if key in HEADINGS:
+            flush()
+            section = HEADINGS[key]
+            first_content = False
             continue
         if (
-            index == 0
+            first_content
             and re.fullmatch(r"[^\W\d_]+(?:[ '-][^\W\d_]+){1,3}", line, re.UNICODE)
             and len(line) < 80
         ):
             facts.append(Fact(category="name", value=line, evidence=line))
-        if section and len(line) <= 500:
-            # Preserve source lines instead of guessing employers or qualifications.
-            facts.append(Fact(category=section, value=line, evidence=line))
+        first_content = False
         for skill in SKILLS:
-            if re.search(r"(?<![\w+#])" + re.escape(skill) + r"(?![\w+#])", line, re.I):
-                match = re.search(re.escape(skill), line, re.I)
-                facts.append(Fact(category="skill", value=match.group(), evidence=line[:1000]))
-    return deduplicate(facts)
+            match = re.search(r"(?<![\w+#])" + re.escape(skill) + r"(?![\w+#])", line, re.I)
+            if match:
+                skills.append(Fact(category="skill", value=match.group(), evidence=match.group()))
+        if section == "skill":
+            # Keep unfamiliar tools too, without repeating a whole skills line for each token.
+            listed = line.split(":", 1)[-1]
+            for item in re.split(r"[,;|•]", listed):
+                item = item.strip()
+                if (
+                    item
+                    and len(item) <= 120
+                    and not any(
+                        re.search(r"(?<![\w+#])" + re.escape(s.value) + r"(?![\w+#])", item, re.I)
+                        for s in skills
+                    )
+                ):
+                    skills.append(Fact(category="skill", value=item, evidence=item))
+            continue
+        if not section:
+            continue
+        if DATE_LINE.fullmatch(line):
+            if pending:
+                pending.append(line)
+            continue
+        clean = BULLET.sub("", line)
+        title_pending = (
+            section == "project"
+            and len(pending) == 1
+            and len(pending[0].split()) <= 8
+            and not ACTION.match(pending[0])
+            and not pending[0].endswith((".", ":", ";"))
+        )
+        starts_record = BULLET.match(line) or ACTION.match(clean)
+        if (
+            pending
+            and not title_pending
+            and (
+                starts_record or (pending[-1].endswith((".", "!", "?")) and not clean[:1].islower())
+            )
+        ):
+            flush()
+        pending.append(line)
+    flush()
+    return deduplicate(facts + skills)
 
 
 def deduplicate(facts: list[Fact]) -> list[Fact]:
     found = {}
     for fact in facts:
         found.setdefault((fact.category, normalized(fact.value)), fact)
-    return list(found.values())[:100]
+    # The API accepts 100 facts. Bound overlap comparisons as well as the output,
+    # even when a malformed document contains thousands of tiny source lines.
+    values = list(found.values())[:200]
+    # A model's short fragment adds nothing when the same source has a complete statement.
+    return [
+        fact
+        for fact in values
+        if fact.category in ("name", "skill")
+        or not any(
+            other.category == fact.category
+            and other.origin == fact.origin
+            and len(other.value) > len(fact.value)
+            and re.search(
+                r"(?<!\w)" + re.escape(normalized(fact.value)) + r"(?!\w)", normalized(other.value)
+            )
+            for other in values
+        )
+    ][:100]
 
 
 class ModelFacts(BaseModel):

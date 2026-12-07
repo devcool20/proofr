@@ -1513,11 +1513,103 @@ button:focus:not(:focus-visible) {
   padding-bottom: 20px;
 }
 .fact-group {
-  padding: 22px 0;
+  padding: 0;
   border-bottom: 1px solid var(--line);
 }
-.fact-group > .group-heading {
-  margin-bottom: 13px;
+.facts-guidance {
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--muted);
+  margin: 17px 0 5px;
+}
+.fact-group > summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 19px 0;
+  list-style: none;
+}
+.fact-group > summary::-webkit-details-marker,
+.fact-sources > summary::-webkit-details-marker {
+  display: none;
+}
+.fact-summary-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.fact-group > summary > svg {
+  color: var(--muted);
+  transition: transform 140ms ease;
+}
+.fact-group[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.fact-preview {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.fact-group[open] > summary > .fact-preview {
+  display: none;
+}
+.fact-group-content {
+  padding-bottom: 20px;
+}
+.fact-category-origin {
+  color: var(--muted);
+  font-size: 12px;
+  margin: -2px 0 15px;
+}
+.fact-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.fact-sources {
+  margin-top: 17px;
+  font-size: 12px;
+}
+.fact-sources > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue);
+  cursor: pointer;
+  list-style: none;
+}
+.fact-sources[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.fact-sources ol {
+  margin-top: 10px;
+  display: grid;
+  gap: 12px;
+}
+.fact-sources li {
+  padding: 12px;
+  background: var(--canvas);
+  border-radius: 8px;
+}
+.fact-sources blockquote {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 21px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .fact-group .meta {
   font-size: 12px;
@@ -1527,11 +1619,12 @@ button:focus:not(:focus-visible) {
 }
 .fact-control {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 7px;
 }
-.fact-control > input {
-  font-size: 13px;
+.fact-control > textarea {
+  font-size: 14px;
+  line-height: 23px;
   min-height: 40px;
   padding: 9px 11px;
 }
@@ -4008,7 +4101,7 @@ button:focus:not(:focus-visible) {
   .review-method > .meta {
     font-size: 12px;
   }
-  .fact-control input {
+  .fact-control textarea {
     font-size: 12px;
     min-height: 43px;
   }
@@ -5039,7 +5132,8 @@ html[data-reduce-transparency="true"] .dialog-header {
   }
   .composer-expanded .composer-toolbar > div:first-of-type {
     flex: 1;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-left: 16px;
     gap: 18px;
     min-width: 0;
   }
@@ -5052,6 +5146,16 @@ html[data-reduce-transparency="true"] .dialog-header {
     font-size: 15px;
     line-height: 23px;
     overflow-wrap: anywhere;
+  }
+  .composer-for-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-right: 8px;
+  }
+  .composer-version {
+    white-space: nowrap;
+    margin-right: 8px;
   }
   .composer-focus-person > span {
     font-size: 12px;

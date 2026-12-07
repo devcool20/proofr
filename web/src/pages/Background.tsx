@@ -24,7 +24,6 @@ import {
   PageLines,
   Modal,
   Notice,
-  Source,
   Status,
   UnsavedGuard,
   sectorLabel,
@@ -49,29 +48,89 @@ export function FactsEditor({
   onChange: (facts: Fact[]) => void;
 }) {
   const [newCategory, setCategory] = useState<Category>("skill");
+  const [opened, setOpened] = useState<Set<Category>>(() => new Set(["name"]));
+  const toggle = (category: Category, open: boolean) =>
+    setOpened((previous) => {
+      const next = new Set(previous);
+      if (open) next.add(category);
+      else next.delete(category);
+      return next;
+    });
   return (
     <div className="facts-editor">
+      <p className="facts-guidance">
+        Open a section to review or edit its details. Source excerpts are
+        collected inside each section.
+      </p>
       {categories.map((group) => {
         const selected = facts
           .map((fact, index) => ({ fact, index }))
           .filter((row) => row.fact.category === group.id);
+        const origins = new Set(selected.map((row) => row.fact.origin));
+        const sources = [
+          ...new Map(
+            selected.map((row) => [
+              `${row.fact.origin}:${row.fact.evidence}`,
+              row.fact,
+            ]),
+          ).values(),
+        ];
         return (
-          <section className="fact-group" key={group.id}>
-            <div className="group-heading">
-              <h2>{group.label}</h2>
-              <span className="meta">
-                {selected.length} {selected.length === 1 ? "fact" : "facts"}
+          <details
+            className="fact-group"
+            data-category={group.id}
+            key={group.id}
+            open={opened.has(group.id)}
+            onToggle={(event) => toggle(group.id, event.currentTarget.open)}
+          >
+            <summary>
+              <span className="fact-summary-title">
+                {group.label}
+                <span className="count">{selected.length}</span>
               </span>
-            </div>
-            {selected.length ? (
-              selected.map(({ fact, index }, n) => (
+              <ChevronRight size={17} aria-hidden="true" />
+              <span className="fact-preview">
+                {selected.length
+                  ? selected
+                      .slice(0, 2)
+                      .map((row) => row.fact.value || "New detail")
+                      .join(" · ") +
+                    (selected.length > 2
+                      ? ` · ${selected.length - 2} more`
+                      : "")
+                  : "No details added"}
+              </span>
+            </summary>
+            <div className="fact-group-content">
+              {selected.length > 0 && (
+                <p className="fact-category-origin">
+                  {origins.size > 1
+                    ? "From your CV and your edits"
+                    : origins.has("resume")
+                      ? "Extracted from your CV"
+                      : "Entered by you"}
+                </p>
+              )}
+              {selected.map(({ fact, index }, n) => (
                 <div className="fact-row" key={index}>
+                  <label className="fact-item-label" htmlFor={`fact-${index}`}>
+                    {group.singular}
+                    {selected.length > 1 ? ` ${n + 1}` : ""}
+                    {fact.origin === "manual" && (
+                      <span className="meta">Your entry</span>
+                    )}
+                  </label>
                   <div className="fact-control">
-                    <label className="sr-only" htmlFor={`fact-${index}`}>
-                      {group.singular} {n + 1}
-                    </label>
-                    <input
+                    <textarea
                       id={`fact-${index}`}
+                      rows={
+                        group.id === "name"
+                          ? 1
+                          : Math.min(
+                              6,
+                              Math.max(2, Math.ceil(fact.value.length / 80)),
+                            )
+                      }
                       value={fact.value}
                       maxLength={500}
                       onChange={(event) =>
@@ -99,29 +158,37 @@ export function FactsEditor({
                       <X size={16} />
                     </IconButton>
                   </div>
-                  <div className="fact-provenance">
-                    <span>
-                      {fact.origin === "resume"
-                        ? "From your CV"
-                        : "Added by you"}
-                    </span>
-                    <Source
-                      label={
-                        fact.origin === "resume"
-                          ? "View excerpt"
-                          : "View statement"
-                      }
-                      excerpt={fact.evidence}
-                    />
-                  </div>
                 </div>
-              ))
-            ) : (
-              <p className="empty-fact">
-                No {group.label.toLowerCase()} added. You can add a fact below.
-              </p>
-            )}
-          </section>
+              ))}
+              {!selected.length && (
+                <p className="empty-fact">
+                  No {group.label.toLowerCase()} added. You can add a detail
+                  below.
+                </p>
+              )}
+              {sources.length > 0 && (
+                <details className="fact-sources">
+                  <summary>
+                    View source excerpts ({sources.length})
+                    <ChevronRight size={14} aria-hidden="true" />
+                  </summary>
+                  <ol>
+                    {sources.map((fact, index) => (
+                      <li key={`${fact.origin}:${fact.evidence}`}>
+                        <span className="meta">
+                          {fact.origin === "resume"
+                            ? "CV excerpt"
+                            : "Your statement"}{" "}
+                          {index + 1}
+                        </span>
+                        <blockquote>{fact.evidence}</blockquote>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+            </div>
+          </details>
         );
       })}
       <div className="add-fact">
@@ -150,6 +217,7 @@ export function FactsEditor({
                 origin: "manual",
               },
             ]);
+            toggle(newCategory, true);
             setTimeout(
               () => document.getElementById(`fact-${facts.length}`)?.focus(),
               0,
@@ -158,7 +226,7 @@ export function FactsEditor({
           disabled={facts.length >= 100}
         >
           <Plus size={16} />
-          Add a fact
+          Add a detail
         </Button>
       </div>
     </div>
@@ -278,7 +346,7 @@ export function PreferencesEditor({
       <OptionsField
         id="location"
         title="Where would you like to work?"
-        helper="This matches a company’s listed location, not its remote policy."
+        helper="This matches a companyâ€™s listed location, not its remote policy."
         options={[
           "Bengaluru",
           "Gurugram",
@@ -338,7 +406,10 @@ export function Onboarding() {
         ? "Your preferences"
         : "Review your background",
   );
-  useEffect(() => setError(""), [step]);
+  useEffect(() => {
+    setError("");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [step]);
   const upload = async (file?: File) => {
     if (!file || busy) return;
     setError("");

@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const screenshots = path.resolve("../runtime/screenshots");
 async function picture(page: Page, name: string, fullPage = false) {
@@ -234,12 +235,14 @@ test("manual onboarding, preference review and persistent background editing", a
   await expect(
     page.getByRole("heading", { name: "My background", exact: true }),
   ).toBeVisible();
+  await page.locator('.fact-group[data-category="skill"] > summary').click();
   await page.locator("#fact-2").fill("Python, SQL, React and Docker");
   await page
     .getByRole("button", { name: "Confirm background", exact: true })
     .click();
   await expect(page.locator(".toast")).toContainText("Background confirmed.");
   await page.reload();
+  await page.locator('.fact-group[data-category="skill"] > summary').click();
   await expect(page.locator("#fact-2")).toHaveValue(
     "Python, SQL, React and Docker",
   );
@@ -782,6 +785,155 @@ test("capsule navigation and panel controls stay consistent across screens and v
     "9999px",
   );
   await picture(page, "31-unified-review-navigation");
+});
+
+test("uploaded resume has grouped review, consolidated founder reasons and a substantive draft", async ({
+  page,
+}) => {
+  const lines = [
+    "Alex Kumar",
+    "Education",
+    "B.Tech in Computer Science at Example University",
+    "Experience",
+    "Backend Engineer, Example Labs",
+    "May 2026 - July 2026",
+    "• Contributed to 10 pull requests in a PostgreSQL search engine, working across",
+    "MPP execution.",
+    "• Improved database reliability and regression coverage through parallel worker statistics and",
+    "testing.",
+    "Projects",
+    "MicroManus",
+    "• Built a document search tool with Python, SQL and React for a student community.",
+    "Skills",
+    "Python, SQL, React, Cloudflare",
+  ];
+  const cv = Buffer.from(
+    execFileSync(
+      "uv",
+      [
+        "run",
+        "python",
+        "-c",
+        "import sys,json,io,base64; from docx import Document; d=Document(); [d.add_paragraph(line) for line in json.load(sys.stdin.buffer)]; b=io.BytesIO(); d.save(b); print(base64.b64encode(b.getvalue()).decode())",
+      ],
+      {
+        cwd: path.resolve(".."),
+        input: JSON.stringify(lines),
+        maxBuffer: 1024 * 1024,
+      },
+    )
+      .toString()
+      .trim(),
+    "base64",
+  );
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Build my background", exact: true })
+    .first()
+    .click();
+  await page.getByLabel("Upload your CV", { exact: true }).setInputFiles({
+    name: "synthetic-resume.docx",
+    mimeType:
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    buffer: cv,
+  });
+  await expect(
+    page.getByRole("heading", {
+      name: "Where would you like to go?",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Backend engineer", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Education", exact: true }).click();
+  await page.getByRole("button", { name: "Bengaluru", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Review my facts", exact: true })
+    .click();
+  await expect(page.locator(".fact-group")).toHaveCount(6);
+  await expect(page.locator(".fact-group[open]")).toHaveCount(1);
+  await expect(page.getByText("From your CV", { exact: true })).toHaveCount(0);
+  await picture(page, "32-resume-category-review");
+  const experience = page.locator('.fact-group[data-category="employment"]');
+  await experience.locator(":scope > summary").click();
+  await expect(experience.locator("textarea")).toHaveCount(3);
+  const values = await experience
+    .locator("textarea")
+    .evaluateAll((elements) =>
+      elements.map((element) => (element as HTMLTextAreaElement).value),
+    );
+  expect(values.join(" ")).toContain("across MPP execution.");
+  expect(values.join(" ")).toContain("statistics and testing.");
+  expect(values).not.toContain("MPP execution.");
+  await experience.locator(".fact-sources > summary").click();
+  await expect(experience.locator(".fact-sources blockquote")).toHaveCount(3);
+  await picture(page, "33-resume-experience-review");
+  await experience.locator(":scope > summary").click();
+  const projects = page.locator('.fact-group[data-category="project"]');
+  await projects.locator(":scope > summary").click();
+  expect(await projects.locator("textarea").inputValue()).toContain(
+    "MicroManus",
+  );
+  expect(await projects.locator("textarea").inputValue()).toContain(
+    "Built a document search tool",
+  );
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  await page
+    .getByRole("button", { name: "Confirm background", exact: true })
+    .click();
+  await expect(page.locator(".founder-select")).toHaveCount(25);
+  await page.setViewportSize({ width: 1380, height: 654 });
+  await page
+    .locator(".founder-select")
+    .filter({ hasText: "Swapnil Daga" })
+    .click();
+  const founder = page.getByRole("dialog", {
+    name: "Swapnil Daga",
+    exact: true,
+  });
+  await expect(
+    founder
+      .locator(".match-reason .connection-label")
+      .filter({ hasText: /^Product relevance$/ }),
+  ).toHaveCount(1);
+  await expect(founder.locator(".match-reason")).toHaveCount(3);
+  await expect(
+    founder.getByText(
+      "Your API, data and interface experience could be relevant to this Education product.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await picture(page, "34-consolidated-founder-relevance");
+  await founder
+    .getByRole("button", { name: "Prepare a draft", exact: true })
+    .click();
+  const body = await page.getByLabel("Email body").inputValue();
+  expect(body).toContain(
+    "I built a document search tool with Python, SQL and React",
+  );
+  expect(body).not.toContain("A little about my background");
+  expect(body).not.toContain("your work:");
+  await expect(page.locator(".composer-focus-person")).toContainText(
+    "Draft for Swapnil Daga",
+  );
+  expect(
+    (await page.locator(".composer-focus-person").boundingBox())!.x,
+  ).toBeLessThan((await page.getByLabel("Email body").boundingBox())!.x + 260);
+  await picture(page, "35-substantive-draft");
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
 });
 
 test("accessibility checks on landing, discovery and settings", async ({

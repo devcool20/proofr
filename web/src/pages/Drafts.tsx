@@ -36,7 +36,13 @@ import {
   time,
   useTitle,
 } from "../ui";
-import type { Attempt, Draft, DraftVersion, SendPolicy } from "../types";
+import type {
+  Attempt,
+  Draft,
+  DraftVersion,
+  SendPolicy,
+  Evidence,
+} from "../types";
 import { useSmallScreen } from "./Discover";
 
 export function draftState(draft: Draft) {
@@ -162,7 +168,7 @@ export function Drafts() {
               }
             >
               {filter === "All drafts"
-                ? "Explore a founder’s work and prepare an introduction from your confirmed facts."
+                ? "Explore a founderâ€™s work and prepare an introduction from your confirmed facts."
                 : "Try another filter or continue with a different draft."}
             </Empty>
           )}
@@ -200,6 +206,63 @@ export function Drafts() {
       </div>
     </div>
   );
+}
+
+function groupedDraftEvidence(items: Draft["evidence"]) {
+  const groups = new Map<string, Draft["evidence"]>();
+  for (const item of items) {
+    const key = `${item.kind}:${item.category || ""}`;
+    groups.set(key, [...(groups.get(key) || []), item]);
+  }
+  return [...groups].map(([key, entries]) => {
+    const item = entries[0];
+    const label =
+      item.kind === "company"
+        ? "Company information"
+        : item.kind === "founder"
+          ? "Founder background"
+          : item.kind === "shared_background"
+            ? "Shared background"
+            : item.kind === "user_preference"
+              ? "Your direction"
+              : item.category === "name"
+                ? "Signature"
+                : item.category === "project"
+                  ? "Project experience"
+                  : item.category === "employment"
+                    ? "Work experience"
+                    : item.category === "skill"
+                      ? "Technical skills"
+                      : "Your background";
+    const sources = entries.flatMap((entry) =>
+      entry.source_evidence
+        ? [entry.source_evidence as Evidence]
+        : Array.isArray(entry.sources)
+          ? (entry.sources as Evidence[])
+          : [],
+    );
+    return {
+      key,
+      label,
+      claims: [
+        ...new Set(
+          entries.map((entry) =>
+            String(entry.claim || entry.value || entry.text || ""),
+          ),
+        ),
+      ],
+      sources: [
+        ...new Map(sources.map((source) => [source.url, source])).values(),
+      ],
+      excerpt: [
+        ...new Set(
+          entries
+            .map((entry) => String(entry.evidence || entry.value || ""))
+            .filter(Boolean),
+        ),
+      ].join("\n\n"),
+    };
+  });
 }
 
 interface Editor {
@@ -481,7 +544,10 @@ function Composer({
         </Link>
         <div>
           <div className="composer-focus-person">
-            <strong>{draft.founder_snapshot.name}</strong>
+            <strong>
+              <span className="composer-for-label">Draft for</span>{" "}
+              {draft.founder_snapshot.name}
+            </strong>
             <span>
               {draft.founder_snapshot.role} at {draft.startup_snapshot.name}
             </span>
@@ -489,14 +555,14 @@ function Composer({
           <span className="composer-context">
             {draft.startup_snapshot.name}
           </span>
-          <span className="meta">Version {draft.version}</span>
+        </div>
+        <div className="composer-toolbar-actions">
+          <span className="meta composer-version">Version {draft.version}</span>
           <span className="composer-focus-status">
             <Status icon={stateIcon(draftState(draft))}>
               {draftState(draft)}
             </Status>
           </span>
-        </div>
-        <div className="composer-toolbar-actions">
           {onToggleExpanded && (
             <IconButton
               label={expanded ? "Restore split view" : "Expand draft composer"}
@@ -554,6 +620,15 @@ function Composer({
               Load saved version first
             </Button>
           )}
+        </Notice>
+      )}
+      {draft.warnings.some((warning) =>
+        warning.startsWith("Add background detail:"),
+      ) && (
+        <Notice title="Give this introduction a concrete example">
+          Add a sentence about what you built or achieved in{" "}
+          <Link to="/background">your background</Link>, then regenerate the
+          draft.
         </Notice>
       )}
       {draft.approved && !draft.last_send_status && !dirty && (
@@ -641,37 +716,20 @@ function Composer({
               Confirmed facts and researched information used to prepare this
               version.
             </p>
-            {draft.evidence.map((evidence, i) => (
-              <div className="evidence-item" key={i}>
-                <span className="connection-label">
-                  {evidence.kind === "company"
-                    ? "Company information"
-                    : evidence.kind === "founder"
-                      ? "Founder background"
-                      : evidence.kind === "shared_background"
-                        ? "Shared background"
-                        : evidence.kind === "user_preference"
-                          ? "Your direction"
-                          : "Your confirmed fact"}
-                </span>
-                <p>
-                  {String(
-                    evidence.claim || evidence.value || evidence.text || "",
-                  )}
-                </p>
-                {evidence.source_evidence ? (
-                  <Source
-                    evidence={evidence.source_evidence as never}
-                    label="Source"
-                  />
-                ) : Array.isArray(evidence.sources) ? (
-                  evidence.sources.map((source, n) => (
-                    <Source evidence={source} label="Source" key={n} />
+            {groupedDraftEvidence(draft.evidence).map((group) => (
+              <div className="evidence-item" key={group.key}>
+                <span className="connection-label">{group.label}</span>
+                {group.claims.map((claim) => (
+                  <p key={claim}>{claim}</p>
+                ))}
+                {group.sources.length ? (
+                  group.sources.map((source) => (
+                    <Source key={source.url} evidence={source} label="Source" />
                   ))
                 ) : (
                   <Source
-                    label="Confirmed statement"
-                    excerpt={String(evidence.evidence || evidence.value || "")}
+                    label="Confirmed statements"
+                    excerpt={group.excerpt}
                   />
                 )}
               </div>
@@ -780,7 +838,10 @@ function Composer({
       <div className="composer-help">
         {dirty
           ? "Save your changes before reviewing this version."
-          : "Approval and capture are separate actions. No founder receives an assignment test."}
+          : draft.method !== "manual_edit" &&
+              draft.body.includes("A little about my background:")
+            ? "Use Regenerate to rewrite this older draft with a more specific background example."
+            : "Approval and capture are separate actions. No founder receives an assignment test."}
       </div>
       <Modal
         open={!!review}
@@ -1022,7 +1083,7 @@ export function ResultModal({
           <span className="meta">Actual test destination</span>
           <strong>{attempt.recipient}</strong>
           <span className="meta">
-            Version {attempt.version} · {time(attempt.updated_at)}
+            Version {attempt.version} Â· {time(attempt.updated_at)}
           </span>
         </div>
       </div>

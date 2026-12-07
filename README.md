@@ -22,6 +22,8 @@ Extraction uses a 2,048-token context, no thinking, at most 600 generated tokens
 
 If Ollama is stopped or the model is missing, extraction returns explicitly labelled rule-based results. To force this mode, copy `.env.example` to `.env` and set `PROOFR_AI_ENABLED=false`. No paid API or API key is needed.
 
+The CV review groups facts into expandable categories, with editable multiline details and source excerpts collected per category. Fallback extraction joins wrapped statements and avoids separate date-only fields. Drafts prefer a described project or accomplishment over a bare title, retain citations and flag sparse backgrounds. Use **Regenerate** on an older saved draft to create a new version with the improved selection, then review and approve that version separately.
+
 For frontend development, keep the backend running and use `npm --prefix web run dev` at http://127.0.0.1:5173. Vite proxies the API to port 8000. Rebuild the frontend to update the interface served by FastAPI. The interface review is at `/review`.
 
 ## API walkthrough
@@ -81,7 +83,7 @@ The app does not retain uploaded files. It retains extracted text, profile facts
 ## Limits and next phases
 
 - Uploads are limited to 5 MB; PDFs to 15 pages; DOCX expanded content to 20 MB. Scanned PDFs show a manual-entry warning; encrypted and malformed documents are rejected. OCR is not included.
-- The small model may miss or misclassify facts. Fallback extraction is deliberately conservative and may return whole source lines. Confirmation is required, and manual input remains available.
+- The small model may miss or misclassify facts. Fallback extraction preserves source evidence and joins likely continuations, but can still miss résumé section or statement boundaries. Review and confirmation are required, and manual input remains available.
 - The catalog is a small, YC-biased research sample. Listings are self-reported and may be stale; inclusion does not assert current hiring. Founder education and prior employers only appear where evidenced.
 - This phase is local-only. Public deployment, session expiry, public upload quotas and stronger hosted abuse controls must be completed before exposing profile APIs on the internet.
 - Phase three is complete at the backend level: approval, local capture, optional restricted SMTP, tracking, export and the methodology draft. Real SMTP inbox verification is still a private operator step. Model-assisted drafts use constrained planning and evidence-based rendering; user edits are labelled, with original citations retained as context. The phase-four UI is implemented and browser-tested locally. The hosted demo and final Google Doc/repository publication remain pending.

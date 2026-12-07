@@ -80,6 +80,62 @@ function reasonCopy(reason: Reason, match: Match) {
   };
 }
 
+function groupedReasons(match: Match) {
+  const groups = new Map<string, Reason[]>();
+  for (const reason of match.reasons) {
+    const key =
+      reason.kind === "shared_background"
+        ? `shared-${reason.category}`
+        : reason.user_fact
+          ? "product"
+          : reason.profile_reference;
+    groups.set(key, [...(groups.get(key) || []), reason]);
+  }
+  return [...groups]
+    .sort(
+      ([a], [b]) =>
+        Number(b.startsWith("shared")) - Number(a.startsWith("shared")),
+    )
+    .map(([key, reasons]) => {
+      const copy = reasonCopy(reasons[0], match);
+      if (key === "product") {
+        const capabilities = [
+          ...new Set(
+            reasons
+              .map((reason) => reason.text.match(/^Your (.+?) experience/)?.[1])
+              .filter(Boolean),
+          ),
+        ].map((value) => (value === "api" ? "API" : value));
+        const list =
+          capabilities.length > 1
+            ? `${capabilities.slice(0, -1).join(", ")} and ${capabilities.at(-1)}`
+            : capabilities[0] || "confirmed technical";
+        copy.text = `Your ${list} experience could be relevant to this ${sectorLabel(match.sector)} product.`;
+      }
+      const sources = [
+        ...new Set(reasons.map((reason) => reason.source_evidence.url)),
+      ].map((url) => ({
+        evidence: reasons.find((reason) => reason.source_evidence.url === url)!
+          .source_evidence,
+        excerpt: [
+          ...new Set(
+            reasons
+              .filter((reason) => reason.source_evidence.url === url)
+              .flatMap((reason) =>
+                reason.user_fact ? [reason.user_fact.value] : [],
+              ),
+          ),
+        ].join("\n\n"),
+      }));
+      return {
+        key,
+        ...copy,
+        shared: reasons[0].kind === "shared_background",
+        sources,
+      };
+    });
+}
+
 export function useSmallScreen(mediaQuery = "(max-width: 1050px)") {
   const [small, setSmall] = useState(
     () => window.matchMedia(mediaQuery).matches,
@@ -692,27 +748,24 @@ export function FounderInspector({
         <section className="inspector-section">
           <h3>Why this person</h3>
           {match.reasons.length ? (
-            [...match.reasons]
-              .sort(
-                (a, b) =>
-                  Number(b.kind === "shared_background") -
-                  Number(a.kind === "shared_background"),
-              )
-              .map((reason, i) => (
-                <div className="match-reason" key={i}>
-                  <span
-                    className={`connection-label ${reason.kind === "shared_background" ? "shared" : ""}`}
-                  >
-                    {reasonCopy(reason, match).label}
-                  </span>
-                  <p>{reasonCopy(reason, match).text}</p>
+            groupedReasons(match).map((group) => (
+              <div className="match-reason" key={group.key}>
+                <span
+                  className={`connection-label ${group.shared ? "shared" : ""}`}
+                >
+                  {group.label}
+                </span>
+                <p>{group.text}</p>
+                {group.sources.map((source) => (
                   <Source
-                    evidence={reason.source_evidence}
+                    key={source.evidence.url}
+                    evidence={source.evidence}
                     label="Evidence"
-                    excerpt={reason.user_fact?.value}
+                    excerpt={source.excerpt || undefined}
                   />
-                </div>
-              ))
+                ))}
+              </div>
+            ))
           ) : (
             <p className="meta">
               No shared background or preference match is established. You can
