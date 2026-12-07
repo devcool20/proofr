@@ -168,7 +168,7 @@ export function Drafts() {
               }
             >
               {filter === "All drafts"
-                ? "Explore a founderâ€™s work and prepare an introduction from your confirmed facts."
+                ? "Explore a founder's work and prepare an introduction from your confirmed facts."
                 : "Try another filter or continue with a different draft."}
             </Empty>
           )}
@@ -1083,7 +1083,7 @@ export function ResultModal({
           <span className="meta">Actual test destination</span>
           <strong>{attempt.recipient}</strong>
           <span className="meta">
-            Version {attempt.version} Â· {time(attempt.updated_at)}
+            Version {attempt.version} · {time(attempt.updated_at)}
           </span>
         </div>
       </div>

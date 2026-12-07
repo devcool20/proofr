@@ -24,6 +24,8 @@ If Ollama is stopped or the model is missing, extraction returns explicitly labe
 
 The CV review groups facts into expandable categories, with editable multiline details and source excerpts collected per category. Fallback extraction joins wrapped statements and avoids separate date-only fields. Drafts prefer a described project or accomplishment over a bare title, retain citations and flag sparse backgrounds. Use **Regenerate** on an older saved draft to create a new version with the improved selection, then review and approve that version separately.
 
+Each project has one name field and one multiline details field. Extraction removes trailing link labels such as `Live | GitHub` from project names and keeps the following bullet points under that project. Existing flat project records are grouped by the editor too. Project identity is retained when long descriptions need several bounded facts internally, so storage chunks do not become separate project cards.
+
 For frontend development, keep the backend running and use `npm --prefix web run dev` at http://127.0.0.1:5173. Vite proxies the API to port 8000. Rebuild the frontend to update the interface served by FastAPI. The interface review is at `/review`.
 
 ## API walkthrough

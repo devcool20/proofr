@@ -1522,6 +1522,35 @@ button:focus:not(:focus-visible) {
   color: var(--muted);
   margin: 17px 0 5px;
 }
+.project-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 8px 0 18px;
+  min-width: 0;
+}
+.project-card > legend {
+  padding: 0 7px;
+  font-size: 14px;
+  font-weight: 500;
+  max-width: calc(100% - 48px);
+  overflow-wrap: anywhere;
+}
+.project-card > .remove-project {
+  position: absolute;
+  top: -23px;
+  right: 9px;
+  background: white;
+}
+.project-card > .field + .field {
+  margin-top: 17px;
+}
+.project-card textarea {
+  font-size: 14px;
+  line-height: 23px;
+  min-height: 130px;
+}
 .fact-group > summary {
   cursor: pointer;
   display: grid;

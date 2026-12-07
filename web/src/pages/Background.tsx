@@ -30,6 +30,8 @@ import {
   useTitle,
 } from "../ui";
 import type { Category, Fact, Preferences, Profile } from "../types";
+import { groupProjects } from "../projects";
+import { ProjectFields } from "../ProjectFields";
 
 const categories: { id: Category; label: string; singular: string }[] = [
   { id: "name", label: "About you", singular: "Name" },
@@ -67,6 +69,7 @@ export function FactsEditor({
           .map((fact, index) => ({ fact, index }))
           .filter((row) => row.fact.category === group.id);
         const origins = new Set(selected.map((row) => row.fact.origin));
+        const projects = group.id === "project" ? groupProjects(facts) : [];
         const sources = [
           ...new Map(
             selected.map((row) => [
@@ -86,19 +89,25 @@ export function FactsEditor({
             <summary>
               <span className="fact-summary-title">
                 {group.label}
-                <span className="count">{selected.length}</span>
+                <span className="count">
+                  {group.id === "project" ? projects.length : selected.length}
+                </span>
               </span>
               <ChevronRight size={17} aria-hidden="true" />
               <span className="fact-preview">
-                {selected.length
-                  ? selected
-                      .slice(0, 2)
-                      .map((row) => row.fact.value || "New detail")
-                      .join(" · ") +
-                    (selected.length > 2
-                      ? ` · ${selected.length - 2} more`
-                      : "")
-                  : "No details added"}
+                {group.id === "project"
+                  ? projects
+                      .map((project) => project.name || "Untitled project")
+                      .join(" · ") || "No projects added"
+                  : selected.length
+                    ? selected
+                        .slice(0, 2)
+                        .map((row) => row.fact.value || "New detail")
+                        .join(" · ") +
+                      (selected.length > 2
+                        ? ` · ${selected.length - 2} more`
+                        : "")
+                    : "No details added"}
               </span>
             </summary>
             <div className="fact-group-content">
@@ -111,55 +120,76 @@ export function FactsEditor({
                       : "Entered by you"}
                 </p>
               )}
-              {selected.map(({ fact, index }, n) => (
-                <div className="fact-row" key={index}>
-                  <label className="fact-item-label" htmlFor={`fact-${index}`}>
-                    {group.singular}
-                    {selected.length > 1 ? ` ${n + 1}` : ""}
-                    {fact.origin === "manual" && (
-                      <span className="meta">Your entry</span>
-                    )}
-                  </label>
-                  <div className="fact-control">
-                    <textarea
-                      id={`fact-${index}`}
-                      rows={
-                        group.id === "name"
-                          ? 1
-                          : Math.min(
-                              6,
-                              Math.max(2, Math.ceil(fact.value.length / 80)),
-                            )
-                      }
-                      value={fact.value}
-                      maxLength={500}
-                      onChange={(event) =>
+              {group.id === "project"
+                ? projects.map((project, index) => (
+                    <ProjectFields
+                      key={project.key}
+                      project={project}
+                      facts={facts}
+                      position={index}
+                      onChange={onChange}
+                      onRemove={() =>
                         onChange(
-                          facts.map((f, i) =>
-                            i === index
-                              ? {
-                                  ...f,
-                                  value: event.target.value,
-                                  evidence:
-                                    event.target.value || "Manual entry",
-                                  origin: "manual",
-                                }
-                              : f,
-                          ),
+                          facts.filter((_, i) => !project.indices.includes(i)),
                         )
                       }
                     />
-                    <IconButton
-                      label={`Remove ${group.singular.toLowerCase()} ${n + 1}`}
-                      onClick={() =>
-                        onChange(facts.filter((_, i) => i !== index))
-                      }
-                    >
-                      <X size={16} />
-                    </IconButton>
-                  </div>
-                </div>
-              ))}
+                  ))
+                : selected.map(({ fact, index }, n) => (
+                    <div className="fact-row" key={index}>
+                      <label
+                        className="fact-item-label"
+                        htmlFor={`fact-${index}`}
+                      >
+                        {group.singular}
+                        {selected.length > 1 ? ` ${n + 1}` : ""}
+                        {fact.origin === "manual" && (
+                          <span className="meta">Your entry</span>
+                        )}
+                      </label>
+                      <div className="fact-control">
+                        <textarea
+                          id={`fact-${index}`}
+                          rows={
+                            group.id === "name"
+                              ? 1
+                              : Math.min(
+                                  6,
+                                  Math.max(
+                                    2,
+                                    Math.ceil(fact.value.length / 80),
+                                  ),
+                                )
+                          }
+                          value={fact.value}
+                          maxLength={500}
+                          onChange={(event) =>
+                            onChange(
+                              facts.map((f, i) =>
+                                i === index
+                                  ? {
+                                      ...f,
+                                      value: event.target.value,
+                                      evidence:
+                                        event.target.value || "Manual entry",
+                                      origin: "manual",
+                                    }
+                                  : f,
+                              ),
+                            )
+                          }
+                        />
+                        <IconButton
+                          label={`Remove ${group.singular.toLowerCase()} ${n + 1}`}
+                          onClick={() =>
+                            onChange(facts.filter((_, i) => i !== index))
+                          }
+                        >
+                          <X size={16} />
+                        </IconButton>
+                      </div>
+                    </div>
+                  ))}
               {!selected.length && (
                 <p className="empty-fact">
                   No {group.label.toLowerCase()} added. You can add a detail
@@ -215,11 +245,21 @@ export function FactsEditor({
                 value: "",
                 evidence: "Manual entry",
                 origin: "manual",
+                ...(newCategory === "project"
+                  ? { project_key: crypto.randomUUID(), project_name: null }
+                  : {}),
               },
             ]);
             toggle(newCategory, true);
             setTimeout(
-              () => document.getElementById(`fact-${facts.length}`)?.focus(),
+              () =>
+                document
+                  .getElementById(
+                    newCategory === "project"
+                      ? `project-name-${groupProjects(facts).length}`
+                      : `fact-${facts.length}`,
+                  )
+                  ?.focus(),
               0,
             );
           }}
@@ -346,7 +386,7 @@ export function PreferencesEditor({
       <OptionsField
         id="location"
         title="Where would you like to work?"
-        helper="This matches a companyâ€™s listed location, not its remote policy."
+        helper="This matches a company's listed location, not its remote policy."
         options={[
           "Bengaluru",
           "Gurugram",
@@ -915,7 +955,11 @@ export function Background() {
         <section className="panel">
           <div className="panel-heading">
             <h2>Your facts</h2>
-            <span className="meta">{facts.length} facts</span>
+            <span className="meta">
+              {facts.filter((fact) => fact.category !== "project").length +
+                groupProjects(facts).length}{" "}
+              entries
+            </span>
           </div>
           <FactsEditor facts={facts} onChange={setFacts} />
         </section>

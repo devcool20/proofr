@@ -12,6 +12,8 @@ class Fact(BaseModel):
     value: str = Field(min_length=1, max_length=500)
     evidence: str = Field(min_length=1, max_length=1000)
     origin: Literal["resume", "manual"] = "resume"
+    project_name: str | None = Field(default=None, max_length=150)
+    project_key: str | None = Field(default=None, max_length=80)
 
     @field_validator("value", "evidence")
     @classmethod

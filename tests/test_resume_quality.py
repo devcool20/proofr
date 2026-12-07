@@ -37,7 +37,7 @@ def test_wrapped_resume_statements_stay_together_and_keep_source_grounding():
     assert any("across MPP execution." in fact.value for fact in facts)
     assert any("statistics and testing." in fact.value for fact in facts)
     assert any(
-        "MicroManus" in fact.value and "Built a document search tool" in fact.value
+        fact.project_name == "MicroManus" and "Built a document search tool" in fact.value
         for fact in facts
     )
     assert any(fact.value == "Cloudflare" for fact in facts)

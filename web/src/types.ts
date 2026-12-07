@@ -1,6 +1,8 @@
 export type Category =
   "name" | "education" | "employment" | "project" | "skill" | "interest";
 export interface Fact {
+  project_name?: string | null;
+  project_key?: string | null;
   category: Category;
   value: string;
   evidence: string;

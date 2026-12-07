@@ -802,7 +802,7 @@ test("uploaded resume has grouped review, consolidated founder reasons and a sub
     "• Improved database reliability and regression coverage through parallel worker statistics and",
     "testing.",
     "Projects",
-    "MicroManus",
+    "MicroManus Live | GitHub",
     "• Built a document search tool with Python, SQL and React for a student community.",
     "Skills",
     "Python, SQL, React, Cloudflare",
@@ -872,9 +872,7 @@ test("uploaded resume has grouped review, consolidated founder reasons and a sub
   await experience.locator(":scope > summary").click();
   const projects = page.locator('.fact-group[data-category="project"]');
   await projects.locator(":scope > summary").click();
-  expect(await projects.locator("textarea").inputValue()).toContain(
-    "MicroManus",
-  );
+  expect(await projects.locator("input").inputValue()).toBe("MicroManus");
   expect(await projects.locator("textarea").inputValue()).toContain(
     "Built a document search tool",
   );
@@ -934,6 +932,157 @@ test("uploaded resume has grouped review, consolidated founder reasons and a sub
         .analyze()
     ).violations,
   ).toEqual([]);
+});
+
+test("legacy project fragments become two editable fields per project and survive edits", async ({
+  page,
+  request,
+}) => {
+  const token = (await (await request.post("/api/sessions")).json()).token;
+  const values = [
+    "MicroManus Live | GitHub",
+    "• Self-hosted research assistant that compiles structured reports.",
+    "• Built a Python API with SQL storage and token billing.",
+    "CaseVault Live | GitHub",
+    "• Built an interactive case timeline in React.",
+    "• Added search filters and relationship views.",
+  ];
+  const profile = await (
+    await request.post("/api/profiles/manual", {
+      headers: { "X-Session-Token": token },
+      data: {
+        facts: [
+          { category: "name", value: "Alex Kumar", evidence: "Alex Kumar" },
+          ...values.map((value) => ({
+            category: "project",
+            value,
+            evidence: value,
+          })),
+        ],
+      },
+    })
+  ).json();
+  await page.addInitScript(
+    ({ token, profile }) => {
+      localStorage.setItem("proofr.session", token);
+      sessionStorage.setItem(
+        "proofr.wizard",
+        JSON.stringify({
+          profile,
+          preferences: {
+            target_roles: [],
+            sectors: [],
+            locations: [],
+            outreach_goal: "",
+          },
+        }),
+      );
+    },
+    { token, profile },
+  );
+  await page.goto("/onboarding/review");
+  const projects = page.locator('.fact-group[data-category="project"]');
+  await projects.locator(":scope > summary").click();
+  await expect(projects.locator(".count")).toHaveText("2");
+  await expect(projects.locator(".fact-preview")).toHaveText(
+    "MicroManus \u00b7 CaseVault",
+  );
+  await expect(projects.locator(".project-card")).toHaveCount(2);
+  const micro = projects.locator(".project-card").nth(0);
+  const caseVault = projects.locator(".project-card").nth(1);
+  await expect(micro.getByLabel("Project name", { exact: true })).toHaveValue(
+    "MicroManus",
+  );
+  await expect(
+    caseVault.getByLabel("Project name", { exact: true }),
+  ).toHaveValue("CaseVault");
+  expect(
+    await micro.getByLabel("Project details", { exact: true }).inputValue(),
+  ).toBe(values.slice(1, 3).join("\n"));
+  expect(
+    await caseVault.getByLabel("Project details", { exact: true }).inputValue(),
+  ).toBe(values.slice(4).join("\n"));
+  await expect(projects.locator("input, textarea")).toHaveCount(4);
+  await micro.screenshot({
+    path: path.join(screenshots, "38-project-card.png"),
+    animations: "disabled",
+  });
+  await expect(projects.getByText(/^Project \d+$/)).toHaveCount(0);
+  await projects.locator(".fact-sources > summary").click();
+  await expect(projects.locator("blockquote").first()).toHaveText(
+    "MicroManus Live | GitHub",
+  );
+  await picture(page, "36-two-fields-per-project");
+  const name = micro.getByLabel("Project name", { exact: true });
+  await name.press("End");
+  await name.pressSequentially(" Studio");
+  await expect(name).toHaveValue("MicroManus Studio");
+  const details = micro.getByLabel("Project details", { exact: true });
+  await details.press("Control+End");
+  await details.press("Enter");
+  await details.pressSequentially("• Added regression checks.");
+  const updatedDetails =
+    values.slice(1, 3).join("\n") +
+    "\n• Added regression checks.\n• " +
+    "Verified search behavior and report exports. ".repeat(25).trim();
+  await details.fill(updatedDetails);
+  await expect(details).toHaveValue(updatedDetails);
+  await expect(projects.locator(".project-card")).toHaveCount(2);
+  await page.getByLabel("Fact type", { exact: true }).selectOption("project");
+  await page.getByRole("button", { name: "Add a detail", exact: true }).click();
+  await expect(projects.locator(".project-card")).toHaveCount(3);
+  const added = projects.locator(".project-card").nth(2);
+  await added.getByLabel("Project name", { exact: true }).fill("Go Live");
+  await added
+    .getByLabel("Project details", { exact: true })
+    .fill("• Built a small streaming dashboard with React.");
+  await caseVault
+    .getByRole("button", { name: "Remove CaseVault", exact: true })
+    .click();
+  await expect(projects.locator(".project-card")).toHaveCount(2);
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  await page
+    .getByRole("button", { name: "Confirm background", exact: true })
+    .click();
+  await expect(page.locator(".founder-select")).toHaveCount(25);
+  await page.getByRole("link", { name: "My background", exact: true }).click();
+  await page.reload();
+  await projects.locator(":scope > summary").click();
+  await expect(projects.locator(".project-card")).toHaveCount(2);
+  await expect(
+    projects
+      .locator(".project-card")
+      .first()
+      .getByLabel("Project name", { exact: true }),
+  ).toHaveValue("MicroManus Studio");
+  await expect(
+    projects
+      .locator(".project-card")
+      .last()
+      .getByLabel("Project name", { exact: true }),
+  ).toHaveValue("Go Live");
+  const restored = await projects
+    .locator(".project-card")
+    .first()
+    .getByLabel("Project details", { exact: true })
+    .inputValue();
+  expect(restored.replace(/\s+/g, " ")).toBe(
+    updatedDetails.replace(/\s+/g, " "),
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await projects.locator(".project-card").first().scrollIntoViewIfNeeded();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await picture(page, "37-project-details-mobile");
 });
 
 test("accessibility checks on landing, discovery and settings", async ({

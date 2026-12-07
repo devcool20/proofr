@@ -49,8 +49,13 @@ def normalized(text: str) -> str:
 
 
 def grounded(fact: Fact, source: str) -> bool:
-    return normalized(fact.evidence) in normalized(source) and normalized(fact.value) in normalized(
-        fact.evidence
+    name_supported = not fact.project_name or (
+        fact.category == "project" and normalized(fact.project_name) in normalized(source)
+    )
+    return (
+        name_supported
+        and normalized(fact.evidence) in normalized(source)
+        and normalized(fact.value) in normalized(fact.evidence)
     )
 
 
@@ -144,8 +149,126 @@ def bounded_statements(value):
         yield " ".join(chunk)
 
 
+PROJECT_LINK = re.compile(
+    r"(?:\s*[|·•/–—-]\s*|\s+)(?:github|live(?:\s+demo)?|demo|source\s+code|repository|repo|website)(?:\s+link)?\s*$",
+    re.I,
+)
+
+
+def clean_project_name(value):
+    original = value.strip()
+    has_link_context = bool(re.search(r"github|https?://|[|·]", original, re.I))
+    cleaned = re.sub(r"https?://\S+", "", original).strip(" |·•–—-")
+    while True:
+        match = PROJECT_LINK.search(cleaned)
+        if not match or (
+            match.group().strip(" |·•/–—-").casefold() in ("live", "live demo")
+            and not has_link_context
+        ):
+            break
+        candidate = cleaned[: match.start()].strip(" |·•–—-")
+        if not candidate:
+            break
+        cleaned = candidate
+        has_link_context = True
+    return cleaned or original
+
+
+def project_heading(value):
+    text = value.strip()
+    if (
+        not text
+        or BULLET.match(text)
+        or ACTION.match(text)
+        or DATE_LINE.fullmatch(text)
+        or text.endswith((".", ":", ";", "!", "?"))
+    ):
+        return False
+    name = clean_project_name(text)
+    if re.fullmatch(
+        r"(?:live|github|demo|source code|repo|repository|website|[|\s])+", text, re.I
+    ) or re.fullmatch(r"https?://\S+", text):
+        return False
+    return (
+        (
+            name[:1].isupper()
+            or name[:1].isdigit()
+            or bool(re.search(r"github|https?://|[|·]", text, re.I))
+        )
+        and len(name) <= 150
+        and len(name.split()) <= 8
+        and not re.match(
+            r"^(?:self[- ]hosted|a |an |the |this |that |using |with |supports |provides )",
+            name,
+            re.I,
+        )
+    )
+
+
+def project_facts(lines, section_number=0):
+    records, current = [], None
+    for line in lines:
+        if project_heading(line):
+            current = {
+                "name": clean_project_name(line),
+                "header": line,
+                "lines": [],
+                "key": f"project-{section_number}-{len(records)}",
+            }
+            records.append(current)
+        elif current is None and line.strip():
+            current = {
+                "name": None,
+                "header": "",
+                "lines": [],
+                "key": f"project-{section_number}-{len(records)}",
+            }
+            records.append(current)
+            current["lines"].append(line)
+        elif current is not None:
+            current["lines"].append(line)
+    facts = []
+    for record in records:
+        points, pending = [], []
+        for line in record["lines"]:
+            if not line.strip():
+                if pending:
+                    points.append(" ".join(pending))
+                    pending = []
+                continue
+            if re.fullmatch(
+                r"(?:live|github|demo|source code|repo|repository|website|https?://\S+|[|\s])+",
+                line.strip(),
+                re.I,
+            ):
+                continue
+            if pending and (BULLET.match(line) or ACTION.match(line)):
+                points.append(" ".join(pending))
+                pending = []
+            pending.append(line.strip())
+        if pending:
+            points.append(" ".join(pending))
+        raw_evidence = "\n".join([record["header"], *record["lines"]]).strip()
+        if not points and record["name"]:
+            points = [record["name"]]
+        for point in points:
+            for part in bounded_statements(point):
+                facts.append(
+                    Fact(
+                        category="project",
+                        value=part,
+                        evidence=raw_evidence if len(raw_evidence) <= 1000 else part,
+                        project_name=record["name"],
+                        project_key=record["key"],
+                    )
+                )
+    return facts
+
+
 def fallback_facts(text: str) -> list[Fact]:
     facts, skills, pending = [], [], []
+    project_lines = []
+    project_section = 0
     section = None
     first_content = True
 
@@ -159,10 +282,17 @@ def fallback_facts(text: str) -> list[Fact]:
     for raw in text.splitlines():
         line = raw.strip()
         if not line:
-            flush()
+            if section == "project":
+                project_lines.append("")
+            else:
+                flush()
             continue
         key = line.casefold().rstrip(":").strip()
         if key in HEADINGS:
+            if section == "project":
+                facts.extend(project_facts(project_lines, project_section))
+                project_lines.clear()
+                project_section += 1
             flush()
             section = HEADINGS[key]
             first_content = False
@@ -178,6 +308,9 @@ def fallback_facts(text: str) -> list[Fact]:
             match = re.search(r"(?<![\w+#])" + re.escape(skill) + r"(?![\w+#])", line, re.I)
             if match:
                 skills.append(Fact(category="skill", value=match.group(), evidence=match.group()))
+        if section == "project":
+            project_lines.append(line)
+            continue
         if section == "skill":
             # Keep unfamiliar tools too, without repeating a whole skills line for each token.
             listed = line.split(":", 1)[-1]
@@ -200,31 +333,25 @@ def fallback_facts(text: str) -> list[Fact]:
                 pending.append(line)
             continue
         clean = BULLET.sub("", line)
-        title_pending = (
-            section == "project"
-            and len(pending) == 1
-            and len(pending[0].split()) <= 8
-            and not ACTION.match(pending[0])
-            and not pending[0].endswith((".", ":", ";"))
-        )
         starts_record = BULLET.match(line) or ACTION.match(clean)
-        if (
-            pending
-            and not title_pending
-            and (
-                starts_record or (pending[-1].endswith((".", "!", "?")) and not clean[:1].islower())
-            )
+        if pending and (
+            starts_record or (pending[-1].endswith((".", "!", "?")) and not clean[:1].islower())
         ):
             flush()
         pending.append(line)
     flush()
+    if section == "project":
+        facts.extend(project_facts(project_lines, project_section))
     return deduplicate(facts + skills)
 
 
 def deduplicate(facts: list[Fact]) -> list[Fact]:
     found = {}
     for fact in facts:
-        found.setdefault((fact.category, normalized(fact.value)), fact)
+        key = (fact.category, normalized(fact.value), fact.project_key)
+        found.setdefault(key, fact)
+        if fact.project_name and not found[key].project_name:
+            found[key] = fact
     # The API accepts 100 facts. Bound overlap comparisons as well as the output,
     # even when a malformed document contains thousands of tiny source lines.
     values = list(found.values())[:200]
@@ -234,11 +361,22 @@ def deduplicate(facts: list[Fact]) -> list[Fact]:
         for fact in values
         if fact.category in ("name", "skill")
         or not any(
-            other.category == fact.category
-            and other.origin == fact.origin
-            and len(other.value) > len(fact.value)
-            and re.search(
-                r"(?<!\w)" + re.escape(normalized(fact.value)) + r"(?!\w)", normalized(other.value)
+            (
+                fact.category == "project"
+                and not fact.project_name
+                and other.project_name
+                and normalized(clean_project_name(fact.value))
+                in (normalized(other.project_name), normalized(other.value))
+            )
+            or (
+                other.category == fact.category
+                and (not fact.project_key or fact.project_key == other.project_key)
+                and other.origin == fact.origin
+                and len(other.value) > len(fact.value)
+                and re.search(
+                    r"(?<!\w)" + re.escape(normalized(fact.value)) + r"(?!\w)",
+                    normalized(other.value),
+                )
             )
             for other in values
         )
@@ -302,7 +440,7 @@ class Extractor:
                     response.raise_for_status()
                     result = ModelFacts.model_validate_json(response.json()["message"]["content"])
             accepted = [
-                f.model_copy(update={"origin": "resume"})
+                f.model_copy(update={"origin": "resume", "project_name": None, "project_key": None})
                 for f in result.facts
                 if grounded(f, excerpt)
             ]
