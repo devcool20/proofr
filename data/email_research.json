@@ -1,0 +1,905 @@
+{
+  "generated_at": "2026-12-07T04:31:53.302778+00:00",
+  "sample_size": 10,
+  "published_founder_count": 3,
+  "published_general_only_count": 6,
+  "dns_domains_checked": 11,
+  "dns_queries": 11,
+  "dns_elapsed_seconds": 2.0869,
+  "research_elapsed_seconds": 22,
+  "research_timing_note": "Elapsed wall time of the bounded timed agent-assisted search/open batch, including tool interaction; not human labour. Excludes earlier company/publication checks, implementation, later DNS checks and review.",
+  "costs": {
+    "sample_direct_cash_inr": 0,
+    "direct_cash_per_1000_inr": 0,
+    "cash_excludes": [
+      "existing laptop",
+      "internet",
+      "electricity",
+      "human review",
+      "search-tool infrastructure supplied by coding environment"
+    ],
+    "agent_research_hours_per_1000_linear_projection": 0.61,
+    "manual_review_minutes_per_founder_assumption": [
+      3,
+      6
+    ],
+    "manual_review_hours_per_1000_assumption": [
+      50,
+      100
+    ],
+    "labour_formula": "50 to 100 hours multiplied by your hourly labour rate; assumption, not measured human time",
+    "projection_warning": "Tiny, non-random sample; linear extrapolation is illustrative. Published-address yield and API/search quotas may change. No paid verifier was used. Timed batch excludes earlier research and is not total end-to-end research time."
+  },
+  "records": [
+    {
+      "founder_id": "rivia-ai-samay-jain",
+      "founder_name": "Samay Jain",
+      "startup_id": "rivia-ai",
+      "addresses": [
+        {
+          "address": "samay@rivia.ai",
+          "kind": "published_founder",
+          "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+          "note": "Founder launch post invites contact at this address. Launch may be historical."
+        }
+      ],
+      "sources": [
+        "https://www.ycombinator.com/companies/rivia-ai"
+      ],
+      "note": "Founder publication found; no message sent.",
+      "candidates": [
+        {
+          "address": "samay@rivia.ai",
+          "kind": "published_founder",
+          "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+          "note": "Founder launch post invites contact at this address. Launch may be historical.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "rivia.ai",
+            "checked_at": "2026-12-07T04:31:51.221409+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.3216
+          }
+        },
+        {
+          "address": "samay.jain@rivia.ai",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "rivia.ai",
+            "checked_at": "2026-12-07T04:31:51.221409+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.3216
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "fieldproxy-swaroop-vijayakumar",
+      "founder_name": "Swaroop Vijayakumar",
+      "startup_id": "fieldproxy",
+      "addresses": [
+        {
+          "address": "swaroop@fieldproxy.com",
+          "kind": "published_founder",
+          "source_url": "https://www.ycombinator.com/companies/fieldproxy",
+          "note": "Founder launch post gives this address. Its .com domain differs from the current listed .ai website; do not silently rewrite it."
+        }
+      ],
+      "sources": [
+        "https://www.ycombinator.com/companies/fieldproxy"
+      ],
+      "note": "Historical first-party founder publication found; domain discrepancy retained.",
+      "candidates": [
+        {
+          "address": "swaroop@fieldproxy.com",
+          "kind": "published_founder",
+          "source_url": "https://www.ycombinator.com/companies/fieldproxy",
+          "note": "Founder launch post gives this address. Its .com domain differs from the current listed .ai website; do not silently rewrite it.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "fieldproxy.com",
+            "checked_at": "2026-12-07T04:31:51.543734+00:00",
+            "status": "mx_found",
+            "mx": [
+              "mx.zoho.com",
+              "mx2.zoho.com",
+              "mx3.zoho.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.3899
+          }
+        },
+        {
+          "address": "swaroop@fieldproxy.ai",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "fieldproxy.ai",
+            "checked_at": "2026-12-07T04:31:51.925569+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "mxa.mailgun.org",
+              "mxb.mailgun.org"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.1537
+          }
+        },
+        {
+          "address": "swaroop.vijayakumar@fieldproxy.ai",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "fieldproxy.ai",
+            "checked_at": "2026-12-07T04:31:51.925569+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "mxa.mailgun.org",
+              "mxb.mailgun.org"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.1537
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "hiration-anish-raj-sikka",
+      "founder_name": "Anish Raj Sikka",
+      "startup_id": "hiration",
+      "addresses": [
+        {
+          "address": "anish@hiration.com",
+          "kind": "published_founder",
+          "source_url": "https://www.vcnewsdaily.com/Hiration/venture-funding.php",
+          "note": "Secondary publisher identifies Anish Raj Sikka as CEO and lists this contact; funding reference is from 2021. Reconfirm before future use."
+        },
+        {
+          "address": "team@hiration.com",
+          "kind": "published_general",
+          "source_url": "https://www.hiration.com/about-us/",
+          "note": "Company-wide contact, not the founder's inbox."
+        }
+      ],
+      "sources": [
+        "https://www.vcnewsdaily.com/Hiration/venture-funding.php",
+        "https://www.hiration.com/about-us/"
+      ],
+      "note": "Secondary founder publication and separate official team contact found.",
+      "candidates": [
+        {
+          "address": "anish@hiration.com",
+          "kind": "published_founder",
+          "source_url": "https://www.vcnewsdaily.com/Hiration/venture-funding.php",
+          "note": "Secondary publisher identifies Anish Raj Sikka as CEO and lists this contact; funding reference is from 2021. Reconfirm before future use.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "hiration.com",
+            "checked_at": "2026-12-07T04:31:52.088408+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "aspmx2.googlemail.com",
+              "aspmx3.googlemail.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.2571
+          }
+        },
+        {
+          "address": "team@hiration.com",
+          "kind": "published_general",
+          "source_url": "https://www.hiration.com/about-us/",
+          "note": "Company-wide contact, not the founder's inbox.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "hiration.com",
+            "checked_at": "2026-12-07T04:31:52.088408+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "aspmx2.googlemail.com",
+              "aspmx3.googlemail.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.2571
+          }
+        },
+        {
+          "address": "anish.sikka@hiration.com",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "hiration.com",
+            "checked_at": "2026-12-07T04:31:52.088408+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "aspmx2.googlemail.com",
+              "aspmx3.googlemail.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.2571
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "kaagaz-snehanshu-gandhi",
+      "founder_name": "Snehanshu Gandhi",
+      "startup_id": "kaagaz",
+      "addresses": [
+        {
+          "address": "hello@kaagaz.app",
+          "kind": "published_general",
+          "source_url": "https://kaagaz.app/support-contact",
+          "note": "Support contact only; not attributed to Snehanshu Gandhi."
+        }
+      ],
+      "sources": [
+        "https://kaagaz.app/support-contact",
+        "https://www.ycombinator.com/companies/kaagaz"
+      ],
+      "note": "No founder-specific address established in the inspected pages.",
+      "candidates": [
+        {
+          "address": "hello@kaagaz.app",
+          "kind": "published_general",
+          "source_url": "https://kaagaz.app/support-contact",
+          "note": "Support contact only; not attributed to Snehanshu Gandhi.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "kaagaz.app",
+            "checked_at": "2026-12-07T04:31:52.346838+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "dr6hsjbyzu7n4sw2lpnjctvan36lkdmonllfntwpfkwidt4bpw5q.mx-verification.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0218
+          }
+        },
+        {
+          "address": "snehanshu@kaagaz.app",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "kaagaz.app",
+            "checked_at": "2026-12-07T04:31:52.346838+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "dr6hsjbyzu7n4sw2lpnjctvan36lkdmonllfntwpfkwidt4bpw5q.mx-verification.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0218
+          }
+        },
+        {
+          "address": "snehanshu.gandhi@kaagaz.app",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "kaagaz.app",
+            "checked_at": "2026-12-07T04:31:52.346838+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com",
+              "dr6hsjbyzu7n4sw2lpnjctvan36lkdmonllfntwpfkwidt4bpw5q.mx-verification.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0218
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "writesonic-samanyou-garg",
+      "founder_name": "Samanyou Garg",
+      "startup_id": "writesonic",
+      "addresses": [
+        {
+          "address": "support@writesonic.com",
+          "kind": "published_general",
+          "source_url": "https://writesonic.com/legal/privacy-policy",
+          "note": "Company privacy/support contact, not Samanyou Garg's inbox."
+        }
+      ],
+      "sources": [
+        "https://writesonic.com/legal/privacy-policy",
+        "https://www.ycombinator.com/companies/writesonic"
+      ],
+      "note": "Kept official support address; did not attribute an old advertising alias to the founder.",
+      "candidates": [
+        {
+          "address": "support@writesonic.com",
+          "kind": "published_general",
+          "source_url": "https://writesonic.com/legal/privacy-policy",
+          "note": "Company privacy/support contact, not Samanyou Garg's inbox.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "writesonic.com",
+            "checked_at": "2026-12-07T04:31:52.369004+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0238
+          }
+        },
+        {
+          "address": "samanyou@writesonic.com",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "writesonic.com",
+            "checked_at": "2026-12-07T04:31:52.369004+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0238
+          }
+        },
+        {
+          "address": "samanyou.garg@writesonic.com",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "writesonic.com",
+            "checked_at": "2026-12-07T04:31:52.369004+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0238
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "cashbook-ashutosh-pathak",
+      "founder_name": "Ashutosh Pathak",
+      "startup_id": "cashbook",
+      "addresses": [
+        {
+          "address": "support@cashbook.in",
+          "kind": "published_general",
+          "source_url": "https://cashbook.in/contact-us",
+          "note": "General support address; not attributed to Ashutosh Pathak."
+        }
+      ],
+      "sources": [
+        "https://cashbook.in/contact-us"
+      ],
+      "note": "No founder-specific address established in the inspected official contact page.",
+      "candidates": [
+        {
+          "address": "support@cashbook.in",
+          "kind": "published_general",
+          "source_url": "https://cashbook.in/contact-us",
+          "note": "General support address; not attributed to Ashutosh Pathak.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "cashbook.in",
+            "checked_at": "2026-12-07T04:31:52.394196+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0263
+          }
+        },
+        {
+          "address": "ashutosh@cashbook.in",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "cashbook.in",
+            "checked_at": "2026-12-07T04:31:52.394196+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0263
+          }
+        },
+        {
+          "address": "ashutosh.pathak@cashbook.in",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "cashbook.in",
+            "checked_at": "2026-12-07T04:31:52.394196+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0263
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "salarybox-nikhil-goel",
+      "founder_name": "Nikhil Goel",
+      "startup_id": "salarybox",
+      "addresses": [
+        {
+          "address": "support@salarybox.in",
+          "kind": "published_general",
+          "source_url": "https://salarybox.in/resources/help-center/how-to-get-help-from-salarybox/",
+          "note": "General support address, not Nikhil Goel's inbox."
+        }
+      ],
+      "sources": [
+        "https://salarybox.in/resources/help-center/how-to-get-help-from-salarybox/"
+      ],
+      "note": "Founder address hints appeared in search results, but retained only the inspected official support address in this bounded sample.",
+      "candidates": [
+        {
+          "address": "support@salarybox.in",
+          "kind": "published_general",
+          "source_url": "https://salarybox.in/resources/help-center/how-to-get-help-from-salarybox/",
+          "note": "General support address, not Nikhil Goel's inbox.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "salarybox.in",
+            "checked_at": "2026-12-07T04:31:52.416322+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0537
+          }
+        },
+        {
+          "address": "nikhil@salarybox.in",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "salarybox.in",
+            "checked_at": "2026-12-07T04:31:52.416322+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0537
+          }
+        },
+        {
+          "address": "nikhil.goel@salarybox.in",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "salarybox.in",
+            "checked_at": "2026-12-07T04:31:52.416322+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.0537
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "savein-jitin-bhasin",
+      "founder_name": "Jitin Bhasin",
+      "startup_id": "savein",
+      "addresses": [
+        {
+          "address": "support@savein.money",
+          "kind": "published_general",
+          "source_url": "https://savein.money/privacy-policy",
+          "note": "Company support address returned by public indexed policy content; direct open failed. Not Jitin Bhasin's inbox."
+        }
+      ],
+      "sources": [
+        "https://savein.money/privacy-policy",
+        "https://savein.money/about-us"
+      ],
+      "note": "Indexed support evidence only; founder address not established.",
+      "candidates": [
+        {
+          "address": "support@savein.money",
+          "kind": "published_general",
+          "source_url": "https://savein.money/privacy-policy",
+          "note": "Company support address returned by public indexed policy content; direct open failed. Not Jitin Bhasin's inbox.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "savein.money",
+            "checked_at": "2026-12-07T04:31:52.476480+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.4616
+          }
+        },
+        {
+          "address": "jitin@savein.money",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "savein.money",
+            "checked_at": "2026-12-07T04:31:52.476480+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.4616
+          }
+        },
+        {
+          "address": "jitin.bhasin@savein.money",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "savein.money",
+            "checked_at": "2026-12-07T04:31:52.476480+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.4616
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "codingal-vivek-prakash",
+      "founder_name": "Vivek Prakash",
+      "startup_id": "codingal",
+      "addresses": [
+        {
+          "address": "support@codingal.com",
+          "kind": "published_general",
+          "source_url": "https://fastly.codingal.com/pdfs/codingal-trust-certificate.pdf",
+          "note": "Official trust certificate gives support address; historical document, not Vivek Prakash's inbox."
+        }
+      ],
+      "sources": [
+        "https://fastly.codingal.com/pdfs/codingal-trust-certificate.pdf",
+        "https://www.ycombinator.com/companies/codingal"
+      ],
+      "note": "Kept official general support contact rather than collecting social-profile contact data.",
+      "candidates": [
+        {
+          "address": "support@codingal.com",
+          "kind": "published_general",
+          "source_url": "https://fastly.codingal.com/pdfs/codingal-trust-certificate.pdf",
+          "note": "Official trust certificate gives support address; historical document, not Vivek Prakash's inbox.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "codingal.com",
+            "checked_at": "2026-12-07T04:31:52.938386+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.2611
+          }
+        },
+        {
+          "address": "vivek@codingal.com",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "codingal.com",
+            "checked_at": "2026-12-07T04:31:52.938386+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.2611
+          }
+        },
+        {
+          "address": "vivek.prakash@codingal.com",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "codingal.com",
+            "checked_at": "2026-12-07T04:31:52.938386+00:00",
+            "status": "mx_found",
+            "mx": [
+              "alt1.aspmx.l.google.com",
+              "alt2.aspmx.l.google.com",
+              "alt3.aspmx.l.google.com",
+              "alt4.aspmx.l.google.com",
+              "aspmx.l.google.com"
+            ],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.2611
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    },
+    {
+      "founder_id": "spadeworks-vamsee-koneru",
+      "founder_name": "Vamsee Koneru",
+      "startup_id": "spadeworks",
+      "addresses": [],
+      "sources": [
+        "https://www.ycombinator.com/companies/spadeworks",
+        "https://www.spadeworks.co"
+      ],
+      "note": "No published address found in the inspected YC page; official site was inaccessible to research tool. Pattern suggestions remain guesses.",
+      "candidates": [
+        {
+          "address": "vamsee@spadeworks.co",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "spadeworks.co",
+            "checked_at": "2026-12-07T04:31:53.200784+00:00",
+            "status": "domain_not_found",
+            "mx": [],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.1036
+          }
+        },
+        {
+          "address": "vamsee.koneru@spadeworks.co",
+          "kind": "pattern_guess",
+          "source_url": null,
+          "note": "Name-derived pattern only. No evidence that this mailbox exists or belongs to this founder.",
+          "syntax_valid": true,
+          "mailbox_verified": false,
+          "deliverability": "unknown",
+          "domain_check": {
+            "domain": "spadeworks.co",
+            "checked_at": "2026-12-07T04:31:53.200784+00:00",
+            "status": "domain_not_found",
+            "mx": [],
+            "queries": 1,
+            "mailbox_verified": false,
+            "elapsed_seconds": 0.1036
+          }
+        }
+      ],
+      "publication_checked_on": "2026-12-07"
+    }
+  ]
+}

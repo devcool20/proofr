@@ -1,0 +1,162 @@
+{
+  "researched_on": "2026-12-07",
+  "research_elapsed_seconds": 22,
+  "research_timing_note": "Elapsed wall time of the bounded timed agent-assisted search/open batch, including tool interaction; not human labour. Excludes earlier company/publication checks, implementation, later DNS checks and review.",
+  "records": [
+    {
+      "startup_id": "rivia-ai",
+      "addresses": [
+        {
+          "address": "samay@rivia.ai",
+          "kind": "published_founder",
+          "source_url": "https://www.ycombinator.com/companies/rivia-ai",
+          "note": "Founder launch post invites contact at this address. Launch may be historical."
+        }
+      ],
+      "sources": [
+        "https://www.ycombinator.com/companies/rivia-ai"
+      ],
+      "note": "Founder publication found; no message sent."
+    },
+    {
+      "startup_id": "fieldproxy",
+      "addresses": [
+        {
+          "address": "swaroop@fieldproxy.com",
+          "kind": "published_founder",
+          "source_url": "https://www.ycombinator.com/companies/fieldproxy",
+          "note": "Founder launch post gives this address. Its .com domain differs from the current listed .ai website; do not silently rewrite it."
+        }
+      ],
+      "sources": [
+        "https://www.ycombinator.com/companies/fieldproxy"
+      ],
+      "note": "Historical first-party founder publication found; domain discrepancy retained."
+    },
+    {
+      "startup_id": "hiration",
+      "addresses": [
+        {
+          "address": "anish@hiration.com",
+          "kind": "published_founder",
+          "source_url": "https://www.vcnewsdaily.com/Hiration/venture-funding.php",
+          "note": "Secondary publisher identifies Anish Raj Sikka as CEO and lists this contact; funding reference is from 2021. Reconfirm before future use."
+        },
+        {
+          "address": "team@hiration.com",
+          "kind": "published_general",
+          "source_url": "https://www.hiration.com/about-us/",
+          "note": "Company-wide contact, not the founder's inbox."
+        }
+      ],
+      "sources": [
+        "https://www.vcnewsdaily.com/Hiration/venture-funding.php",
+        "https://www.hiration.com/about-us/"
+      ],
+      "note": "Secondary founder publication and separate official team contact found."
+    },
+    {
+      "startup_id": "kaagaz",
+      "addresses": [
+        {
+          "address": "hello@kaagaz.app",
+          "kind": "published_general",
+          "source_url": "https://kaagaz.app/support-contact",
+          "note": "Support contact only; not attributed to Snehanshu Gandhi."
+        }
+      ],
+      "sources": [
+        "https://kaagaz.app/support-contact",
+        "https://www.ycombinator.com/companies/kaagaz"
+      ],
+      "note": "No founder-specific address established in the inspected pages."
+    },
+    {
+      "startup_id": "writesonic",
+      "addresses": [
+        {
+          "address": "support@writesonic.com",
+          "kind": "published_general",
+          "source_url": "https://writesonic.com/legal/privacy-policy",
+          "note": "Company privacy/support contact, not Samanyou Garg's inbox."
+        }
+      ],
+      "sources": [
+        "https://writesonic.com/legal/privacy-policy",
+        "https://www.ycombinator.com/companies/writesonic"
+      ],
+      "note": "Kept official support address; did not attribute an old advertising alias to the founder."
+    },
+    {
+      "startup_id": "cashbook",
+      "addresses": [
+        {
+          "address": "support@cashbook.in",
+          "kind": "published_general",
+          "source_url": "https://cashbook.in/contact-us",
+          "note": "General support address; not attributed to Ashutosh Pathak."
+        }
+      ],
+      "sources": [
+        "https://cashbook.in/contact-us"
+      ],
+      "note": "No founder-specific address established in the inspected official contact page."
+    },
+    {
+      "startup_id": "salarybox",
+      "addresses": [
+        {
+          "address": "support@salarybox.in",
+          "kind": "published_general",
+          "source_url": "https://salarybox.in/resources/help-center/how-to-get-help-from-salarybox/",
+          "note": "General support address, not Nikhil Goel's inbox."
+        }
+      ],
+      "sources": [
+        "https://salarybox.in/resources/help-center/how-to-get-help-from-salarybox/"
+      ],
+      "note": "Founder address hints appeared in search results, but retained only the inspected official support address in this bounded sample."
+    },
+    {
+      "startup_id": "savein",
+      "addresses": [
+        {
+          "address": "support@savein.money",
+          "kind": "published_general",
+          "source_url": "https://savein.money/privacy-policy",
+          "note": "Company support address returned by public indexed policy content; direct open failed. Not Jitin Bhasin's inbox."
+        }
+      ],
+      "sources": [
+        "https://savein.money/privacy-policy",
+        "https://savein.money/about-us"
+      ],
+      "note": "Indexed support evidence only; founder address not established."
+    },
+    {
+      "startup_id": "codingal",
+      "addresses": [
+        {
+          "address": "support@codingal.com",
+          "kind": "published_general",
+          "source_url": "https://fastly.codingal.com/pdfs/codingal-trust-certificate.pdf",
+          "note": "Official trust certificate gives support address; historical document, not Vivek Prakash's inbox."
+        }
+      ],
+      "sources": [
+        "https://fastly.codingal.com/pdfs/codingal-trust-certificate.pdf",
+        "https://www.ycombinator.com/companies/codingal"
+      ],
+      "note": "Kept official general support contact rather than collecting social-profile contact data."
+    },
+    {
+      "startup_id": "spadeworks",
+      "addresses": [],
+      "sources": [
+        "https://www.ycombinator.com/companies/spadeworks",
+        "https://www.spadeworks.co"
+      ],
+      "note": "No published address found in the inspected YC page; official site was inaccessible to research tool. Pattern suggestions remain guesses."
+    }
+  ]
+}

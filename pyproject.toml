@@ -1,0 +1,29 @@
+[project]
+name = "proofr"
+version = "0.4.0"
+description = "Evidence-led founder discovery and outreach workspace"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "sqlalchemy>=2,<3",
+    "pydantic-settings>=2,<3",
+    "python-multipart>=0.0.20",
+    "pypdf>=5,<7",
+    "python-docx>=1.1,<2",
+    "httpx>=0.28,<1",
+    "dnspython>=2.7,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

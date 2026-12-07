@@ -1,0 +1,1533 @@
+[
+  {
+    "id": "material-depot",
+    "name": "Material Depot",
+    "domain": "materialdepot.com",
+    "description": "Marketplace connecting homeowners with interior and building materials.",
+    "sector": "marketplace",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "marketplace"
+    ],
+    "selection_reason": "Selected for its marketplace product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "material-depot-manish-reddy",
+        "name": "Manish Reddy",
+        "role": "Founder",
+        "background": "Previously worked at Boston Consulting Group on infrastructure and technology clients.",
+        "education": [],
+        "past_companies": [
+          "Boston Consulting Group"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/material-depot",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/material-depot",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "kaagaz",
+    "name": "Kaagaz",
+    "domain": "kaagaz.app",
+    "description": "Mobile document tools for Indian businesses.",
+    "sector": "saas",
+    "location": "Gurugram",
+    "country": "India",
+    "tags": [
+      "saas"
+    ],
+    "selection_reason": "Selected for its saas product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "kaagaz-snehanshu-gandhi",
+        "name": "Snehanshu Gandhi",
+        "role": "Founder",
+        "background": "Entrepreneur with engineering and business education.",
+        "education": [
+          "IIT Bombay",
+          "ISB Hyderabad"
+        ],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/kaagaz",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/kaagaz",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "spadeworks",
+    "name": "SpadeWorks",
+    "domain": "spadeworks.co",
+    "description": "AI agents handling calls, scheduling and customer follow-ups for trade businesses.",
+    "sector": "ai",
+    "location": "Hyderabad",
+    "country": "India",
+    "tags": [
+      "ai"
+    ],
+    "selection_reason": "Selected for its ai product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "spadeworks-vamsee-koneru",
+        "name": "Vamsee Koneru",
+        "role": "Founder",
+        "background": "Previously built and exited an education business.",
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/spadeworks",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/spadeworks",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "fieldproxy",
+    "name": "Fieldproxy",
+    "domain": "fieldproxy.ai",
+    "description": "Field-service software for scheduling, dispatch, technician workflows and documents.",
+    "sector": "saas",
+    "location": "Chennai",
+    "country": "India",
+    "tags": [
+      "saas"
+    ],
+    "selection_reason": "Selected for its saas product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "fieldproxy-swaroop-vijayakumar",
+        "name": "Swaroop Vijayakumar",
+        "role": "Founder",
+        "background": "Repeat entrepreneur focused on customer problems.",
+        "education": [
+          "IIM Kozhikode"
+        ],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/fieldproxy",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/fieldproxy",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "imt-care",
+    "name": "IMT Care",
+    "domain": "imt.care",
+    "description": "Technology supporting insurance distribution and healthcare access.",
+    "sector": "insurance",
+    "location": "Mumbai",
+    "country": "India",
+    "tags": [
+      "insurance"
+    ],
+    "selection_reason": "Selected for its insurance product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "imt-care-rachit-puri",
+        "name": "Rachit Puri",
+        "role": "Founder",
+        "background": "Engineering and product-management experience in health technology and fintech.",
+        "education": [],
+        "past_companies": [
+          "PayU"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/imt-care",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/imt-care",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "savein",
+    "name": "SaveIN",
+    "domain": "savein.money",
+    "description": "Healthcare discovery and instalment payments for private medical care.",
+    "sector": "fintech",
+    "location": "Delhi",
+    "country": "India",
+    "tags": [
+      "fintech"
+    ],
+    "selection_reason": "Selected for its fintech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "savein-jitin-bhasin",
+        "name": "Jitin Bhasin",
+        "role": "Founder",
+        "background": "Previously founded Rupeeredee and held leadership positions at Bankbazaar and IndusInd Bank.",
+        "education": [
+          "Indian Institute of Foreign Trade"
+        ],
+        "past_companies": [
+          "Rupeeredee",
+          "Bankbazaar",
+          "IndusInd Bank"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/savein",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/savein",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "national-finance-olympiad",
+    "name": "National Finance Olympiad",
+    "domain": "nationalfinanceolympiad.com",
+    "description": "Financial education, assessments and certification for school students.",
+    "sector": "edtech",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "edtech"
+    ],
+    "selection_reason": "Selected for its edtech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "national-finance-olympiad-mitul-mehta",
+        "name": "Mitul Mehta",
+        "role": "Founder",
+        "background": "Previously worked at CRED and Rapido.",
+        "education": [],
+        "past_companies": [
+          "CRED",
+          "Rapido"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/national-finance-olympiad",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/national-finance-olympiad",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "rdash",
+    "name": "RDash",
+    "domain": "rdash.io",
+    "description": "Construction software connecting site operations, procurement, design and finance.",
+    "sector": "saas",
+    "location": "Gurugram",
+    "country": "India",
+    "tags": [
+      "saas"
+    ],
+    "selection_reason": "Selected for its saas product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "rdash-puneet-bansal",
+        "name": "Puneet Bansal",
+        "role": "Founder",
+        "background": "Civil engineering graduate who worked at WSP and joined Quifers as a product manager.",
+        "education": [
+          "IIT Delhi"
+        ],
+        "past_companies": [
+          "WSP",
+          "Quifers"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/rdash",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/rdash",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "mysivi",
+    "name": "MySivi",
+    "domain": "mysivi.ai",
+    "description": "English-speaking practice through AI tutoring and human instruction.",
+    "sector": "edtech",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "edtech"
+    ],
+    "selection_reason": "Selected for its edtech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "mysivi-anoop-jaiswal",
+        "name": "Anoop Jaiswal",
+        "role": "Founder",
+        "background": "Worked on HRMS software development at Kredily.",
+        "education": [
+          "NIT Jamshedpur"
+        ],
+        "past_companies": [
+          "Kredily"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/mysivi",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/mysivi",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "hiration",
+    "name": "Hiration",
+    "domain": "hiration.com",
+    "description": "Career software for resumes, cover letters and interview preparation.",
+    "sector": "hr-tech",
+    "location": "New Delhi",
+    "country": "India",
+    "tags": [
+      "hr-tech"
+    ],
+    "selection_reason": "Selected for its hr-tech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "hiration-anish-raj-sikka",
+        "name": "Anish Raj Sikka",
+        "role": "Founder",
+        "background": "Previously worked at BCG and joined the founding team of ZO Rooms.",
+        "education": [
+          "IIT Delhi",
+          "IIM Calcutta"
+        ],
+        "past_companies": [
+          "BCG",
+          "ZO Rooms"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/hiration",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/hiration",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "salarybook",
+    "name": "SalaryBook",
+    "domain": "salarybook.co.in",
+    "description": "Mobile payroll, attendance and expense management for small businesses.",
+    "sector": "hr-tech",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "hr-tech"
+    ],
+    "selection_reason": "Selected for its hr-tech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "salarybook-apoorva-sharma",
+        "name": "Apoorva Sharma",
+        "role": "Founder",
+        "background": null,
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/salarybook",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/salarybook",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "odwen",
+    "name": "ODWEN",
+    "domain": "odwen.co.in",
+    "description": "Warehouse discovery and logistics services for small businesses.",
+    "sector": "logistics",
+    "location": "Delhi",
+    "country": "India",
+    "tags": [
+      "logistics"
+    ],
+    "selection_reason": "Selected for its logistics product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "odwen-vijay-anand-bhagavatula",
+        "name": "Vijay Anand Bhagavatula",
+        "role": "Founder",
+        "background": "Background in investment banking, strategy, mergers and business operations.",
+        "education": [
+          "London Business School"
+        ],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/odwen",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/odwen",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "docvita",
+    "name": "DocVita",
+    "domain": "docvita.com",
+    "description": "Telehealth platform connecting people with doctors and therapists.",
+    "sector": "healthcare",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "healthcare"
+    ],
+    "selection_reason": "Selected for its healthcare product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "docvita-anmol-arora",
+        "name": "Anmol Arora",
+        "role": "Founder",
+        "background": "Previously trained at CERN before working full time on DocVita.",
+        "education": [
+          "IIT Indore"
+        ],
+        "past_companies": [
+          "CERN"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/docvita",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/docvita",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "swipe-2",
+    "name": "Swipe",
+    "domain": "getswipe.in",
+    "description": "Billing and payment tools for Indian small businesses.",
+    "sector": "fintech",
+    "location": "Hyderabad",
+    "country": "India",
+    "tags": [
+      "fintech"
+    ],
+    "selection_reason": "Selected for its fintech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "swipe-2-aditya-vemuganti",
+        "name": "Aditya Vemuganti",
+        "role": "Founder",
+        "background": null,
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/swipe-2",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/swipe-2",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "writesonic",
+    "name": "Writesonic",
+    "domain": "writesonic.com",
+    "description": "Software for monitoring and improving brand visibility in AI search.",
+    "sector": "ai",
+    "location": "New Delhi",
+    "country": "India",
+    "tags": [
+      "ai"
+    ],
+    "selection_reason": "Selected for its ai product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "writesonic-samanyou-garg",
+        "name": "Samanyou Garg",
+        "role": "Founder",
+        "background": "Computer science graduate with research experience in machine learning.",
+        "education": [
+          "University of Manchester"
+        ],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/writesonic",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/writesonic",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "neodocs",
+    "name": "Neodocs",
+    "domain": "neodocs.in",
+    "description": "Smartphone-assisted lab testing using images of collected samples.",
+    "sector": "healthcare",
+    "location": "Mumbai",
+    "country": "India",
+    "tags": [
+      "healthcare"
+    ],
+    "selection_reason": "Selected for its healthcare product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "neodocs-nikunj-malpani",
+        "name": "Nikunj Malpani",
+        "role": "Founder",
+        "background": "Previously worked at Bain & Company.",
+        "education": [
+          "IIT Bombay"
+        ],
+        "past_companies": [
+          "Bain & Company"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/neodocs",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/neodocs",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "coulomb-ai",
+    "name": "Coulomb AI",
+    "domain": "coulomb.ai",
+    "description": "Battery analytics and monitoring software for electric vehicles.",
+    "sector": "climate",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "climate"
+    ],
+    "selection_reason": "Selected for its climate product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "coulomb-ai-santanu-mondal",
+        "name": "Santanu Mondal",
+        "role": "Founder",
+        "background": "Worked at General Motors on automotive products; background in electric vehicles and battery systems.",
+        "education": [
+          "IIT Bombay"
+        ],
+        "past_companies": [
+          "General Motors"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/coulomb-ai",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/coulomb-ai",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "ivy-homes",
+    "name": "Ivy Homes",
+    "domain": "ivy.homes",
+    "description": "Home buying using property data and pricing models.",
+    "sector": "proptech",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "proptech"
+    ],
+    "selection_reason": "Selected for its proptech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "ivy-homes-pritam-thakur",
+        "name": "Pritam Thakur",
+        "role": "Founder",
+        "background": "Previously led content operations at ShareChat and worked at Rocket Internet.",
+        "education": [],
+        "past_companies": [
+          "ShareChat",
+          "Rocket Internet"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/ivy-homes",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/ivy-homes",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "novatr",
+    "name": "Novatr",
+    "domain": "novatr.com",
+    "description": "Online cohort courses for architecture, engineering and design professionals.",
+    "sector": "edtech",
+    "location": "Gurugram",
+    "country": "India",
+    "tags": [
+      "edtech"
+    ],
+    "selection_reason": "Selected for its edtech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "novatr-harkunwar-singh",
+        "name": "Harkunwar Singh",
+        "role": "Founder",
+        "background": "Architect interested in design, technology and learning.",
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/novatr",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/novatr",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "rivia-ai",
+    "name": "Rivia.AI",
+    "domain": "rivia.ai",
+    "description": "Tools for creating interactive product demonstrations.",
+    "sector": "saas",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "saas"
+    ],
+    "selection_reason": "Selected for its saas product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "rivia-ai-samay-jain",
+        "name": "Samay Jain",
+        "role": "Founder",
+        "background": "Co-founder and CEO of Rivia.AI.",
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/rivia-ai",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/rivia-ai",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "algouniversity",
+    "name": "AlgoUniversity",
+    "domain": "algouniversity.com",
+    "description": "Live technical education and teaching infrastructure for college students.",
+    "sector": "edtech",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "edtech"
+    ],
+    "selection_reason": "Selected for its edtech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "algouniversity-swapnil-daga",
+        "name": "Swapnil Daga",
+        "role": "Founder",
+        "background": "Previously interned in site reliability at Google and worked as a software engineer at Apple.",
+        "education": [],
+        "past_companies": [
+          "Google",
+          "Apple"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/algouniversity",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/algouniversity",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "appx",
+    "name": "AppX",
+    "domain": "appx.co.in",
+    "description": "Apps and websites that help creators sell courses and premium content.",
+    "sector": "saas",
+    "location": "New Delhi",
+    "country": "India",
+    "tags": [
+      "saas"
+    ],
+    "selection_reason": "Selected for its saas product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "appx-sameer-sadana",
+        "name": "Sameer Sadana",
+        "role": "Founder",
+        "background": "Entrepreneur working on education SaaS.",
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/appx",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/appx",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "salarybox",
+    "name": "SalaryBox",
+    "domain": "salarybox.in",
+    "description": "Payroll and attendance software for small businesses.",
+    "sector": "hr-tech",
+    "location": "Gurugram",
+    "country": "India",
+    "tags": [
+      "hr-tech"
+    ],
+    "selection_reason": "Selected for its hr-tech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "salarybox-nikhil-goel",
+        "name": "Nikhil Goel",
+        "role": "Founder",
+        "background": null,
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/salarybox",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/salarybox",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "codingal",
+    "name": "Codingal",
+    "domain": "codingal.com",
+    "description": "Online AI and programming education for children and teenagers.",
+    "sector": "edtech",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "edtech"
+    ],
+    "selection_reason": "Selected for its edtech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "codingal-vivek-prakash",
+        "name": "Vivek Prakash",
+        "role": "Founder",
+        "background": "Previously co-founded HackerEarth.",
+        "education": [
+          "IIT Roorkee"
+        ],
+        "past_companies": [
+          "HackerEarth"
+        ],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/codingal",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background",
+              "education",
+              "past_companies"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/codingal",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  },
+  {
+    "id": "cashbook",
+    "name": "CashBook",
+    "domain": "cashbook.in",
+    "description": "UPI wallets for tracking and controlling employee business expenses.",
+    "sector": "fintech",
+    "location": "Bengaluru",
+    "country": "India",
+    "tags": [
+      "fintech"
+    ],
+    "selection_reason": "Selected for its fintech product and the opportunity to learn engineering in this domain; this is an editorial choice, not a hiring claim.",
+    "founders": [
+      {
+        "id": "cashbook-ashutosh-pathak",
+        "name": "Ashutosh Pathak",
+        "role": "Founder",
+        "background": "CTO at CashBook.",
+        "education": [],
+        "past_companies": [],
+        "evidence": [
+          {
+            "url": "https://www.ycombinator.com/companies/cashbook",
+            "checked_on": "2026-12-07",
+            "supports": [
+              "name",
+              "role",
+              "background"
+            ],
+            "note": "Public founder biography in the company's YC listing; historical background is self-reported."
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://www.ycombinator.com/companies/cashbook",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "name",
+          "domain",
+          "description",
+          "location",
+          "country"
+        ],
+        "note": "Company profile and linked website; India directory used to corroborate Indian location. Descriptions are paraphrased."
+      },
+      {
+        "url": "https://www.ycombinator.com/companies/location/india",
+        "checked_on": "2026-12-07",
+        "supports": [
+          "country",
+          "location"
+        ],
+        "note": "Listed in YC's India directory. Directory addresses may lag operational changes."
+      }
+    ]
+  }
+]
