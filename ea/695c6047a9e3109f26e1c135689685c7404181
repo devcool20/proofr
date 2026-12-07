@@ -1,0 +1,123 @@
+.env.example
+  s_8980d16ce888a3::t_ac22de39c0cc70 1-19
+.gitignore
+  s_8980d16ce888a3::t_fc48f50ef2f1f0 1-23
+README.md
+  s_8980d16ce888a3::t_4ed29dc0d9293f 1-87
+app/catalog.py
+  s_8980d16ce888a3::t_b4028994a7e511 1-46
+app/config.py
+  s_8980d16ce888a3::t_16915113eb1fe8 1-29
+app/db.py
+  s_8980d16ce888a3::t_6041d833a0bedd 1-142
+app/demo.py
+  s_8980d16ce888a3::t_451690db336f0f 1-91
+app/drafting.py
+  s_8980d16ce888a3::t_090184fdd80cdc 1-184
+app/email_research.py
+  s_8980d16ce888a3::t_5970544c1651ad 1-192
+app/extraction.py
+  s_8980d16ce888a3::t_f55e1f23837d05 1-228
+app/main.py
+  s_8980d16ce888a3::t_cffcd5f56c5302 1-280
+app/matching.py
+  s_8980d16ce888a3::t_098802dd268519 1-240
+app/phase_three.py
+  s_8980d16ce888a3::t_f161a950a7a5ac 1-601
+app/phase_two.py
+  s_8980d16ce888a3::t_51d918f63f95db 1-339
+app/quota.py
+  s_8980d16ce888a3::t_85162a30a73f01 1-30
+app/schemas.py
+  s_8980d16ce888a3::t_12ac303d2dca33 1-253
+app/transport.py
+  s_8980d16ce888a3::t_69cbd516b4bb61 1-126
+app/workflow.py
+  s_8980d16ce888a3::t_c377bccef6e109 1-100
+data/README.md
+  s_8980d16ce888a3::t_7338fb1b9d937c 1-22
+data/email_research.json
+  s_8980d16ce888a3::t_cc26ddf7a12b2b 1-905
+data/email_sources.json
+  s_8980d16ce888a3::t_9a3fac47aa5e75 1-162
+pyproject.toml
+  s_8980d16ce888a3::t_9671386d389801 1-29
+scripts/walkthrough.py
+  s_8980d16ce888a3::t_b0a16505cf89cf 1-98
+scripts/walkthrough_phase_three.py
+  s_8980d16ce888a3::t_c84a3ae6273898 1-183
+scripts/walkthrough_phase_two.py
+  s_8980d16ce888a3::t_5fd251b5fa31b6 1-112
+tests/test_phase_one.py
+  s_8980d16ce888a3::t_fbeabda8d68a8d 1-265
+tests/test_phase_three.py
+  s_8980d16ce888a3::t_ebfa85b1ecd74d 1-431
+tests/test_phase_two.py
+  s_8980d16ce888a3::t_4bf44641feb4f1 1-401
+tests/test_web.py
+  s_8980d16ce888a3::t_6656a060f06285 1-83
+uv.lock
+  s_8980d16ce888a3::t_418f3ed1f195f6 1-731
+web/index.html
+  s_8980d16ce888a3::t_318eae9f1b38a2 1-18
+web/package-lock.json
+  s_8980d16ce888a3::t_ffbebc850a7ffd 1-2629
+web/package.json
+  s_8980d16ce888a3::t_9c4eba75217d73 1-33
+web/playwright.config.ts
+  s_8980d16ce888a3::t_06c822af9c6550 1-29
+web/public/favicon.svg
+  s_8980d16ce888a3::t_12104424b8718e 1
+web/public/proofr-logo.svg
+  s_8980d16ce888a3::t_edc64f0ee62935 1-12
+web/public/proofr-mark.svg
+  s_8980d16ce888a3::t_ad116f6f51f931 1
+web/src/App.tsx
+  s_8980d16ce888a3::t_703c3ae1e65ae3 1-691
+web/src/api.ts
+  s_8980d16ce888a3::t_5c5d4c93563385 1-110
+web/src/context.tsx
+  s_8980d16ce888a3::t_cb3bc14982d192 1-211
+web/src/main.tsx
+  s_8980d16ce888a3::t_619de556e3a308 1-50
+web/src/pages/Background.tsx
+  s_8980d16ce888a3::t_d7fad4b36f682f 1-950
+web/src/pages/Discover.tsx
+  s_8980d16ce888a3::t_c24643135bad0b 1-818
+web/src/pages/Drafts.tsx
+  s_8980d16ce888a3::t_2981f57c4e5e08 1-1064
+web/src/pages/Outreach.tsx
+  s_8980d16ce888a3::t_acb5c7474e1f1d 1-644
+web/src/pages/ReviewBoard.tsx
+  s_8980d16ce888a3::t_1354e63d01ddff 1-540
+web/src/pages/Settings.tsx
+  s_8980d16ce888a3::t_5b77d7fb822fb3 1-365
+web/src/styles.css
+  s_8980d16ce888a3::t_88ba233bb682a5 1-5168
+web/src/types.ts
+  s_8980d16ce888a3::t_859a62abd61b10 1-170
+web/src/ui.tsx
+  s_8980d16ce888a3::t_c287ee4465497f 1-521
+web/tests/workflow.spec.ts
+  s_8980d16ce888a3::t_106a73522c712b 1-840
+web/tsconfig.json
+  s_8980d16ce888a3::t_2d24d7c5653da8 1-9
+web/vite.config.ts
+  s_8980d16ce888a3::t_95bf7b11e39500 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ea695c6047a9e3109f26e1c135689685c7404181",
+  "prompts": {},
+  "sessions": {
+    "s_8980d16ce888a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e61-bd70-7843-a005-ed4aae221bb4",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "devcool20 <sharmadivyanshu265@gmail.com>"
+    }
+  }
+}
