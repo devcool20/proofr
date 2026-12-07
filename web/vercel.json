@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://proofr-8thm.onrender.com/api/:path*"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://proofr-8thm.onrender.com/docs"
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "https://proofr-8thm.onrender.com/docs/:path*"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "https://proofr-8thm.onrender.com/openapi.json"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
